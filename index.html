@@ -78,6 +78,16 @@ body.authenticated .auth-screen{display:none}
  .card{padding:12px}
 }
 
+
+/* Keep mobile navigation items grouped at the left and wrap onto new lines */
+@media(max-width:700px){
+ .nav{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;overflow:visible;white-space:normal;gap:7px;padding:2px 1px 7px}
+ .nav>button,.nav>.nav-group{flex:0 0 auto}
+ .nav>button{white-space:normal}
+ .nav-group{position:relative}
+ .side{max-height:none}
+}
+
 </style></head><body>
 <section class="auth-screen" id="authScreen">
   <div class="auth-shell">
