@@ -34,7 +34,7 @@ body.authenticated .auth-screen{display:none}
 <aside class="side"><div class="brand"><div class="logo">T</div><div><b>Trust Micro-Credit</b><small>Staff workspace</small></div></div><div class="label">WORKSPACE</div><nav class="nav">
 <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="register">＋ &nbsp; Register Customer</button><button data-page="customers">♙ &nbsp; Customers</button><div class="nav-group"><button type="button" id="enquiriesToggle" class="enquiries-toggle" aria-expanded="false"><span>⌕ &nbsp; Enquiries</span><span id="enquiriesArrow" aria-hidden="true">▾</span></button><div class="submenu" id="enquiriesMenu" hidden><button type="button" data-enquiry="balance">Account balance</button><button type="button" data-enquiry="updates">Account updates</button><button type="button" data-enquiry="details">Account details</button><button type="button" data-enquiry="statement">Statement (print)</button></div></div><button data-page="savings">◉ &nbsp; Savings Management</button><button data-page="expenses">↗ &nbsp; Business Expenses</button><button data-page="reports">▥ &nbsp; Reports</button><button data-page="activity">◷ &nbsp; Activity History</button><button data-page="settings">⚙ &nbsp; Settings</button></nav><div class="sidefoot"><b>Prototype workspace</b><br>Sample figures only. Live financial activity is disabled.</div></aside>
 <main class="main"><header class="top"><div><div class="muted">TRUST MICRO-CREDIT / OWNER PORTAL</div><h1 id="heading">Dashboard</h1></div><div class="user">◉ &nbsp; Staff</div></header>
-<div class="notice"><b>Operational boundary:</b> Customer registration and approval are connected to Supabase. Savings transactions, payment processing and identity-document storage remain disabled pending secure workflows and applicable authorisation.</div>
+<div class="notice"><b>Operational boundary:</b> Customer registration and approval are connected. Savings deposits and withdrawal requests are recorded as pending until independently verified. Ghana Card numbers are encrypted and identity documents are stored privately with restricted access. Automated payment-provider processing remains disabled pending provider setup and applicable authorisation.</div>
 <section class="page active" id="dashboard"><div class="welcome"><h2>Welcome to Trust Micro-Credit</h2><p><b>Proprietor: Philemon Agodo Tetteh</b></p><p>Here is an overview of your business activity.</p></div>
 <div class="grid"><div class="card"><div class="muted">Total customers</div><div class="stat" id="statCustomers">—</div><div class="muted">Registered records</div></div><div class="card"><div class="muted">Active accounts</div><div class="stat" id="statAccounts">—</div><div class="muted">Account records</div></div><div class="card"><div class="muted">Pending approvals</div><div class="stat" id="statPending">—</div><div class="muted">Awaiting review</div></div><div class="card"><div class="muted">Deactivated</div><div class="stat" id="statApproved">—</div><div class="muted">Approved registrations</div></div></div>
 <div class="grid"><div class="card"><div class="muted">Savings collected · month</div><div class="stat">Not enabled</div><div class="muted">Awaiting verified ledger</div></div><div class="card"><div class="muted">Business expenses · month</div><div class="stat">Not enabled</div><div class="muted">Expense workflow pending</div></div><div class="card"><div class="muted">Deposits · demo</div><div class="stat">Not enabled</div></div><div class="card"><div class="muted">Withdrawals · demo</div><div class="stat">Not enabled</div></div></div>
@@ -47,7 +47,7 @@ body.authenticated .auth-screen{display:none}
 <div class="reg-step" data-step="2" hidden><div class="formgrid"><div class="field"><label>Next of kin full name</label><input name="Next of kin full name" placeholder="Full name"></div><div class="field"><label>Next of kin phone</label><input name="Next of kin phone" type="tel" placeholder="Phone number"></div><div class="field full"><label>Relationship</label><input name="Relationship" placeholder="Relationship to next of kin"></div></div></div>
 <div class="reg-step" data-step="3" hidden><h3>Review customer details</h3><p class="hint">Check the information below. Use Back to make corrections before submitting.</p><div id="customerPreview" class="customer-preview"></div></div>
 <div class="reg-error" id="regError" role="alert"></div><div class="actions reg-actions"><button class="btn alt" id="regBack" type="button" disabled>← Back</button><button class="btn" id="regNext" type="button">Next →</button><button class="btn" id="regSubmit" type="submit" hidden>Submit registration</button><button class="btn alt" id="regClear" type="button">Clear form</button></div></form><p class="hint">After secure backend integration, submissions will enter owner review. Account numbers will only be generated after approval.</p></div></section>
-<section class="page" id="customers"><div class="section"><h2>Customer records</h2><button class="btn" data-go="register">＋ Register customer</button></div><div class="table"><table><thead><tr><th>Customer</th><th>Account number</th><th>Phone</th><th>Date registered</th><th>Status</th><th>Review</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading records…</td></tr></tbody></table></div><p class="hint" id="customerListMessage" role="status"></p><div class="card customer-details-panel" id="customerDetailsPanel" hidden style="margin-top:18px"><div class="section"><div><h2 id="customerDetailsTitle">Customer details</h2><p class="hint" id="customerDetailsMeta"></p><div class="customer-preview" style="margin-top:10px;padding:13px"><b>Current verified balance</b><div class="stat" id="customerCurrentBalance">Loading…</div><p class="hint">Calculated from verified deposits minus verified withdrawals.</p></div><div class="customer-preview" style="margin-top:10px;padding:13px"><b>Identity verification documents</b><div id="customerIdentityStatus" class="hint">Checking secure document records…</div></div></div><button class="btn alt" id="customerDetailsClose" type="button">Close</button></div><form id="customerDetailsForm"><input id="customerDetailsId" type="hidden"><div class="formgrid" id="customerDetailsFields"></div><div class="actions" style="margin-top:15px"><button class="btn" id="customerDetailsSave" type="submit">Save customer updates</button></div><p class="hint" id="customerDetailsMessage" role="status" aria-live="polite"></p></form></div></section>
+<section class="page" id="customers"><div class="section"><h2>Customer records</h2><button class="btn" data-go="register">＋ Register customer</button></div><div class="table"><table><thead><tr><th>Customer</th><th>Account number</th><th>Phone</th><th>Date registered</th><th>Status</th><th>Review</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading records…</td></tr></tbody></table></div><p class="hint" id="customerListMessage" role="status"></p><div class="card customer-details-panel" id="customerDetailsPanel" hidden style="margin-top:18px"><div class="section"><div><h2 id="customerDetailsTitle">Customer details</h2><p class="hint" id="customerDetailsMeta"></p><div class="customer-preview" style="margin-top:10px;padding:13px"><b>Current verified balance</b><div class="stat" id="customerCurrentBalance">Loading…</div><p class="hint">Calculated from verified deposits minus verified withdrawals.</p></div><div class="customer-preview" style="margin-top:10px;padding:13px"><b>Identity verification documents</b><div id="customerIdentityStatus" class="hint">Private identity records are available to authorised reviewers.</div><div class="formgrid" style="margin-top:12px"><div class="field"><label>Ghana Card number (encrypted)</label><input id="ghanaCardNumber" autocomplete="off" placeholder="GHA-XXXXXXXXX-X"></div><div class="field" style="align-self:end"><div class="actions"><button class="btn" id="saveGhanaCard" type="button">Save encrypted</button><button class="btn alt" id="viewGhanaCard" type="button">View number</button></div></div><div class="field"><label>Passport photo</label><input id="passportPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="field"><label>Ghana Card front</label><input id="ghanaCardFrontFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><div class="field"><label>Ghana Card back</label><input id="ghanaCardBackFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><div class="field full"><div class="actions"><button class="btn alt" type="button" id="uploadPassportPhoto">Upload passport photo</button><button class="btn alt" type="button" id="uploadGhanaCardFront">Upload Ghana Card front</button><button class="btn alt" type="button" id="uploadGhanaCardBack">Upload Ghana Card back</button><button class="btn alt" type="button" id="viewPassportPhoto">View passport photo</button><button class="btn alt" type="button" id="viewGhanaCardFront">View Ghana Card front</button><button class="btn alt" type="button" id="viewGhanaCardBack">View Ghana Card back</button></div></div></div></div></div><button class="btn alt" id="customerDetailsClose" type="button">Close</button></div><form id="customerDetailsForm"><input id="customerDetailsId" type="hidden"><div class="formgrid" id="customerDetailsFields"></div><div class="actions" style="margin-top:15px"><button class="btn" id="customerDetailsSave" type="submit">Save customer updates</button></div><p class="hint" id="customerDetailsMessage" role="status" aria-live="polite"></p></form></div></section>
 <section class="page" id="enquiries">
 <div class="section"><h2 id="enquiryTitle">Account enquiries</h2></div>
 <div class="card">
@@ -88,7 +88,7 @@ body.authenticated .auth-screen{display:none}
 </div><p class="hint">Destination details are required for Mobile Money and bank transfer. Confirm them with the customer before saving.</p>
 <div class="actions" style="margin-top:15px"><button class="btn" id="withdrawalSubmit" type="submit">Record pending withdrawal</button><button class="btn alt" type="reset">Clear</button></div><p id="withdrawalMessage" class="hint" role="status" aria-live="polite"></p></form></div>
 <div class="section" style="margin-top:22px"><h2>Recent withdrawal requests</h2><button class="btn alt" id="refreshWithdrawals" type="button">Refresh</button></div>
-<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody id="withdrawalRows"><tr><td colspan="5">Sign in to load requests.</td></tr></tbody></table></div></section>
+<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Status</th><th>Review</th></tr></thead><tbody id="withdrawalRows"><tr><td colspan="5">Sign in to load requests.</td></tr></tbody></table></div></section>
 <section class="page" id="expenses"><div class="section"><h2>Business expenses</h2><span class="tag">Demo only</span></div><div class="card"><h3>Record a business expense</h3><form id="expenseForm"><div class="formgrid"><div class="field"><label>Category</label><select><option>Transport</option><option>Rent</option><option>Salaries</option><option>Electricity / water</option><option>Internet / airtime</option><option>Stationery / printing</option><option>Maintenance</option><option>Other</option></select></div><div class="field"><label>Amount (GH₵)</label><input type="number" min="0" step=".01" required placeholder="0.00"></div><div class="field"><label>Date</label><input type="date"></div><div class="field"><label>Receipt / proof</label><input type="file" disabled></div><div class="field full"><label>Description</label><textarea rows="3" placeholder="Expense details"></textarea></div></div><div class="actions" style="margin-top:16px"><button class="btn">Preview expense</button></div></form><p class="hint">Business expenses are kept separate from customer savings funds.</p></div></section>
 <section class="page" id="reports"><div class="section"><h2>Reports</h2></div><div class="grid"><div class="card"><div class="muted">Weekly collections</div><div class="stat">GH₵ 4,620</div><div class="muted">Demo data</div></div><div class="card"><div class="muted">Monthly expenses</div><div class="stat">GH₵ 2,340</div><div class="muted">Demo data</div></div></div><div class="card"><h3>Reporting centre</h3><p class="hint">Reports will be populated from verified savings transactions and approved expenses when those workflows are enabled.</p></div></section>
 <section class="page" id="activity"><div class="section"><h2>Activity history</h2></div><div class="card">Server-controlled audit logging will be expanded before live financial operations are enabled.</div></section>
@@ -222,7 +222,7 @@ async function openCustomerDetails(id){
  const balanceBox=$('customerCurrentBalance');
  if(account?.account_number){const {data:balance,error:balanceError}=await db.from('account_balances').select('available_balance').eq('customer_id',id).maybeSingle();balanceBox.textContent=balanceError?'Balance unavailable':new Intl.NumberFormat('en-GH',{style:'currency',currency:'GHS'}).format(Number(balance?.available_balance||0));}
  else balanceBox.textContent='No account issued';
- $('customerIdentityStatus').textContent='No Ghana Card records or passport photos are currently stored. Secure document upload and authorised viewing must be configured before these documents can be displayed.';
+ $('customerIdentityStatus').textContent='Identity records are stored in a private bucket. Ghana Card number access and document viewing are restricted to owner and system administrator accounts.';
  $('customerDetailsId').value=id;
  for(const [key,label,type] of customerEditableFields){
   const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');
@@ -232,9 +232,54 @@ async function openCustomerDetails(id){
   wrap.append(input);$('customerDetailsFields').append(wrap);
  }
  const audit=document.createElement('div');audit.className='hint full';audit.textContent='Registered: '+new Date(data.created_at).toLocaleString()+(data.reviewed_at?' · Reviewed: '+new Date(data.reviewed_at).toLocaleString():'')+(data.rejection_reason?' · Rejection reason: '+data.rejection_reason:'');$('customerDetailsFields').append(audit);
- message.textContent='Review the details and save any corrections. Identity-document fields are restricted and are not editable here.';
+ message.textContent='Review the details and save any corrections. Use the identity section above to upload private documents. Only owner and system administrator can view them.';
 }
 $('customerDetailsClose')?.addEventListener('click',()=>{$('customerDetailsPanel').hidden=true;});
+
+async function identityAction(body){
+ const {data,error}=await db.functions.invoke('manage-customer-identity',{body});
+ if(error)throw new Error(data?.error||error.message||'Identity operation failed.');
+ return data;
+}
+async function saveGhanaCard(){
+ if(!canReview()){alert('Only owner or system administrator can save Ghana Card details.');return;}
+ const number=$('ghanaCardNumber').value.trim();if(!number){alert('Enter the Ghana Card number first.');return;}
+ try{const result=await identityAction({action:'save_ghana_card',customer_id:$('customerDetailsId').value,ghana_card_number:number});$('ghanaCardNumber').value='';$('customerIdentityStatus').textContent=result.message;}
+ catch(err){$('customerIdentityStatus').textContent=err.message;}
+}
+async function viewGhanaCard(){
+ if(!canReview()){alert('Only owner or system administrator can view Ghana Card details.');return;}
+ try{const result=await identityAction({action:'read_ghana_card',customer_id:$('customerDetailsId').value});$('customerIdentityStatus').textContent='Ghana Card number: '+result.ghana_card_number;}
+ catch(err){$('customerIdentityStatus').textContent=err.message;}
+}
+async function uploadIdentityDoc(kind,inputId){
+ const file=$(inputId)?.files?.[0],customerId=$('customerDetailsId').value;
+ if(!file){alert('Choose a file first.');return;}
+ if(file.size>5*1024*1024){alert('File must be 5 MB or smaller.');return;}
+ if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)){alert('Only JPG, PNG, WEBP or PDF files are accepted.');return;}
+ if(kind==='passport_photo'&&file.type==='application/pdf'){alert('Passport photo must be an image.');return;}
+ const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':file.type==='image/webp'?'webp':'pdf';
+ const path=customerId+'/'+kind+'-'+crypto.randomUUID()+'.'+ext;
+ $('customerIdentityStatus').textContent='Uploading '+kind.replaceAll('_',' ')+'…';
+ const {error}=await db.storage.from('customer-identity').upload(path,file,{contentType:file.type,upsert:false});
+ if(error){$('customerIdentityStatus').textContent='Upload failed: '+error.message;return;}
+ try{const result=await identityAction({action:'save_document_path',customer_id:customerId,document_type:kind,path});$('customerIdentityStatus').textContent=result.message;}
+ catch(err){$('customerIdentityStatus').textContent='File uploaded but record update failed: '+err.message;}
+}
+async function viewIdentityDoc(kind){
+ if(!canReview()){alert('Only owner or system administrator can view identity documents.');return;}
+ try{const result=await identityAction({action:'get_document_url',customer_id:$('customerDetailsId').value,document_type:kind});window.open(result.signed_url,'_blank','noopener,noreferrer');}
+ catch(err){$('customerIdentityStatus').textContent=err.message;}
+}
+$('saveGhanaCard')?.addEventListener('click',saveGhanaCard);
+$('viewGhanaCard')?.addEventListener('click',viewGhanaCard);
+$('uploadPassportPhoto')?.addEventListener('click',()=>uploadIdentityDoc('passport_photo','passportPhotoFile'));
+$('uploadGhanaCardFront')?.addEventListener('click',()=>uploadIdentityDoc('ghana_card_front','ghanaCardFrontFile'));
+$('uploadGhanaCardBack')?.addEventListener('click',()=>uploadIdentityDoc('ghana_card_back','ghanaCardBackFile'));
+$('viewPassportPhoto')?.addEventListener('click',()=>viewIdentityDoc('passport_photo'));
+$('viewGhanaCardFront')?.addEventListener('click',()=>viewIdentityDoc('ghana_card_front'));
+$('viewGhanaCardBack')?.addEventListener('click',()=>viewIdentityDoc('ghana_card_back'));
+
 $('customerDetailsForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,button=$('customerDetailsSave'),payload={customer_id:$('customerDetailsId').value};
  for(const [key] of customerEditableFields){const el=form.elements.namedItem(key);payload[key]=key==='dependants_count'?Number(el.value):el.value.trim();}
@@ -273,10 +318,28 @@ document.addEventListener('trust:ready',()=>{loadDashboard();});
 
 async function loadWithdrawals(){
  const body=$('withdrawalRows');if(!body)return;body.replaceChildren();
- const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,transaction_status,created_at,customer_accounts(account_number)').eq('transaction_type','withdrawal').order('created_at',{ascending:false}).limit(100);
- if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load requests: '+error.message);c.colSpan=5;body.append(tr);return;}
- if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No withdrawal requests yet.');c.colSpan=5;body.append(tr);return;}
- for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);body.append(tr);}
+ const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,transaction_status,created_at,recorded_by,customer_accounts(account_number)').eq('transaction_type','withdrawal').order('created_at',{ascending:false}).limit(100);
+ if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load requests: '+error.message);c.colSpan=6;body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No withdrawal requests yet.');c.colSpan=6;body.append(tr);return;}
+ for(const item of data){
+  const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));
+  const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);
+  const action=td(tr,'');
+  if(item.transaction_status==='pending'&&canReview()&&item.recorded_by!==window.trustStaff?.id){
+   const paid=document.createElement('button');paid.className='btn';paid.type='button';paid.textContent='Confirm paid';paid.onclick=()=>reviewWithdrawal(item.id,'paid');action.append(paid);
+   const reject=document.createElement('button');reject.className='btn alt';reject.type='button';reject.textContent='Reject';reject.style.marginLeft='5px';reject.onclick=()=>reviewWithdrawal(item.id,'rejected');action.append(reject);
+  }else if(item.transaction_status==='pending'&&item.recorded_by===window.trustStaff?.id){action.textContent='Different reviewer required';}
+  else{action.textContent='—';}
+  body.append(tr);
+ }
+}
+async function reviewWithdrawal(id,decision){
+ const promptText=decision==='paid'?'Confirm the payout was actually completed. Enter receipt/reference or cash payout evidence:':'Enter the reason for rejecting this withdrawal:';
+ const note=prompt(promptText);if(!note||note.trim().length<5)return;
+ const {data,error}=await db.functions.invoke('review-pending-withdrawal',{body:{transaction_id:id,decision,review_note:note.trim()}});
+ if(error){alert(data?.error||error.message||'Withdrawal review failed.');return;}
+ alert(data?.message||'Withdrawal review completed.');
+ await Promise.all([loadWithdrawals(),loadDeposits(),loadDashboard()]);
 }
 $('refreshWithdrawals')?.addEventListener('click',loadWithdrawals);
 $('withdrawalMethod')?.addEventListener('change',()=>{$('withdrawalDestination').required=$('withdrawalMethod').value!=='cash'&&$('withdrawalMethod').value!=='';});
