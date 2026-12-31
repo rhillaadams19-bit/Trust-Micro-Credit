@@ -48,7 +48,20 @@ body.authenticated .auth-screen{display:none}
 <div class="reg-step" data-step="3" hidden><h3>Review customer details</h3><p class="hint">Check the information below. Use Back to make corrections before submitting.</p><div id="customerPreview" class="customer-preview"></div></div>
 <div class="reg-error" id="regError" role="alert"></div><div class="actions reg-actions"><button class="btn alt" id="regBack" type="button" disabled>← Back</button><button class="btn" id="regNext" type="button">Next →</button><button class="btn" id="regSubmit" type="submit" hidden>Submit registration</button><button class="btn alt" id="regClear" type="button">Clear form</button></div></form><p class="hint">After secure backend integration, submissions will enter owner review. Account numbers will only be generated after approval.</p></div></section>
 <section class="page" id="customers"><div class="section"><h2>Customer records</h2><button class="btn" data-go="register">＋ Register customer</button></div><div class="table"><table><thead><tr><th>Customer</th><th>Account number</th><th>Phone</th><th>Date registered</th><th>Status</th><th>Review</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading records…</td></tr></tbody></table></div><p class="hint" id="customerListMessage" role="status"></p></section>
-<section class="page" id="savings"><div class="section"><h2>Savings management</h2><span class="tag">Coming later</span></div><div class="card"><h3>Savings operations are disabled</h3><p class="hint">Reserved for savings plans, deposits, withdrawals, balances and statements. Real money movement requires the necessary authorisation, secure backend, payment verification and audit controls.</p></div></section>
+<section class="page" id="savings">
+<div class="section"><h2>Savings management · Deposits</h2><span class="tag">Pending verification only</span></div>
+<div class="notice"><b>Important:</b> This screen records deposit requests as pending only. It does not confirm receipt of money, update balances, or process Mobile Money. Use test information only until account activation and independent verification are completed.</div>
+<div class="card"><h3>Record a customer deposit</h3><form id="depositForm"><div class="formgrid">
+<div class="field"><label>Customer account number *</label><input id="depositAccount" inputmode="numeric" maxlength="12" pattern="3005[0-9]{8}" required placeholder="3005XXXXXXXX"></div>
+<div class="field"><label>Deposit amount (GH₵) *</label><input id="depositAmount" type="number" min="0.01" max="1000000" step="0.01" required placeholder="0.00"></div>
+<div class="field"><label>Payment method *</label><select id="depositMethod" required><option value="">Select method</option><option value="cash">Cash</option><option value="mobile_money">Mobile Money</option><option value="bank_transfer">Bank transfer</option></select></div>
+<div class="field"><label>Payment reference</label><input id="depositReference" placeholder="Required for Mobile Money / bank transfer"></div>
+<div class="field full"><label>Notes (optional)</label><textarea id="depositNotes" rows="2" placeholder="Brief transaction note"></textarea></div>
+</div><p class="hint">Only active Trust accounts are accepted. Transfer references are recorded for later independent verification.</p>
+<div class="actions" style="margin-top:15px"><button class="btn" id="depositSubmit" type="submit">Record pending deposit</button><button class="btn alt" type="reset">Clear</button></div><p id="depositMessage" class="hint" role="status" aria-live="polite"></p></form></div>
+<div class="section" style="margin-top:22px"><h2>Recent deposit records</h2><button class="btn alt" id="refreshDeposits" type="button">Refresh</button></div>
+<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="depositRows"><tr><td colspan="6">Sign in to load records.</td></tr></tbody></table></div>
+<p class="hint">Pending records are not included in savings balances or collection totals.</p></section>
 <section class="page" id="expenses"><div class="section"><h2>Business expenses</h2><span class="tag">Demo only</span></div><div class="card"><h3>Record a business expense</h3><form id="expenseForm"><div class="formgrid"><div class="field"><label>Category</label><select><option>Transport</option><option>Rent</option><option>Salaries</option><option>Electricity / water</option><option>Internet / airtime</option><option>Stationery / printing</option><option>Maintenance</option><option>Other</option></select></div><div class="field"><label>Amount (GH₵)</label><input type="number" min="0" step=".01" required placeholder="0.00"></div><div class="field"><label>Date</label><input type="date"></div><div class="field"><label>Receipt / proof</label><input type="file" disabled></div><div class="field full"><label>Description</label><textarea rows="3" placeholder="Expense details"></textarea></div></div><div class="actions" style="margin-top:16px"><button class="btn">Preview expense</button></div></form><p class="hint">Business expenses are kept separate from customer savings funds.</p></div></section>
 <section class="page" id="reports"><div class="section"><h2>Reports</h2></div><div class="grid"><div class="card"><div class="muted">Weekly collections</div><div class="stat">GH₵ 4,620</div><div class="muted">Demo data</div></div><div class="card"><div class="muted">Monthly expenses</div><div class="stat">GH₵ 2,340</div><div class="muted">Demo data</div></div></div><div class="card"><h3>Reporting centre</h3><p class="hint">Reports will be populated from verified savings transactions and approved expenses when those workflows are enabled.</p></div></section>
 <section class="page" id="activity"><div class="section"><h2>Activity history</h2></div><div class="card">Server-controlled audit logging will be expanded before live financial operations are enabled.</div></section>
@@ -131,7 +144,7 @@ body.authenticated .auth-screen{display:none}
 
 <script>
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings'};
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();}
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings')loadDeposits();}
 nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const db=window.supabase.createClient("https://ndtzjotvofucahlkavih.supabase.co","sb_publishable_pUaue5tYx7QSZbbRK6yUJQ_deTgr2_4");
 const $=id=>document.getElementById(id),canReview=()=>["owner","system_admin"].includes(window.trustStaff?.role);
@@ -187,5 +200,24 @@ document.addEventListener('trust:ready',()=>{loadDashboard();});
   finally{submit.disabled=false;submit.textContent='Submit registration';}
  });render();
 })();
+
+async function loadDeposits(){
+ const body=$('depositRows');if(!body)return;body.replaceChildren();
+ const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,provider_reference,transaction_status,created_at,customer_accounts(account_number)').eq('transaction_type','deposit').order('created_at',{ascending:false}).limit(100);
+ if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load deposits: '+error.message);c.colSpan=6;body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No deposit records yet.');c.colSpan=6;body.append(tr);return;}
+ for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));td(tr,item.provider_reference||'—');const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);body.append(tr);}
+}
+$('refreshDeposits')?.addEventListener('click',loadDeposits);
+$('depositMethod')?.addEventListener('change',()=>{$('depositReference').required=$('depositMethod').value!=='cash'&&$('depositMethod').value!=='';});
+$('depositForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('depositMessage'),btn=$('depositSubmit');if(!window.trustStaff){msg.textContent='Please sign in again.';return;}
+ btn.disabled=true;btn.textContent='Saving…';msg.textContent='';
+ const payload={account_number:$('depositAccount').value.trim(),amount:Number($('depositAmount').value),payment_method:$('depositMethod').value,provider_reference:$('depositReference').value.trim(),notes:$('depositNotes').value.trim()};
+ try{const {data,error}=await db.functions.invoke('record-pending-deposit',{body:payload});if(error)throw new Error(data&&data.error||error.message||'Could not save deposit.');msg.textContent=data&&data.message||'Deposit saved as pending verification.';e.target.reset();await loadDeposits();}
+ catch(err){msg.textContent=err.message||'Deposit could not be recorded.';}
+ finally{btn.disabled=false;btn.textContent='Record pending deposit';}
+});
+
 $('expenseForm').addEventListener('submit',e=>{e.preventDefault();alert('Expense recording is not connected yet. No expense record was saved.');});
 </script></body></html>
