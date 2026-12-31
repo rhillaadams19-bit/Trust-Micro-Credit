@@ -1,21 +1,20 @@
-# Trust Micro-Credit — Customer Portal
+# Trust Micro-Credit — Owner Workspace
 
-Standalone customer-facing Vite + React application.
+The main website is the owner/staff workspace for managing Trust Micro-Credit.
 
-## Setup
+## Run locally
 1. Install Node.js 20 or newer.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. Run `npm run dev`; build with `npm run build`.
+3. Run `npm run dev`.
+4. Build for deployment with `npm run build`.
 
-## Supabase configuration required
-- Enable Phone authentication.
-- Configure an SMS provider and test delivery to Ghanaian numbers.
-- Configure allowed redirect URLs for the local and production website.
-- Keep the publishable/anon key in the browser only. Never put a service-role key in this app.
-- The database must retain RLS. Balances and transactions are read-only customer views.
-- Staff/admin services must approve account-link and withdrawal requests using a trusted server-side workflow.
+## Access and security
+- Owner sign-in uses Supabase Authentication.
+- The signed-in user's `profiles` record must be active and have the `owner` role.
+- Never place a Supabase service-role key in browser code.
+- Keep database row-level security enabled and route sensitive writes through trusted server-side workflows.
 
-## Important
-This is a customer portal starter, not a live banking core. It does not post deposits, approve withdrawals, alter balances, or verify account ownership by itself. Those functions require secure integration to the institution's authoritative financial system and operational controls.
+## Current status
+This is an owner-workspace prototype. Dashboard figures are illustrative. Customer registration and expense forms are previews and do not yet save records. Savings, deposits, withdrawals and live money movement remain disabled until secure backend workflows and applicable Ghanaian authorisation are in place.
+
+The former customer portal source is retained under `src/archive/customer-portal/` for reference only; it is not part of the active website.
