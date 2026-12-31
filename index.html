@@ -27,17 +27,15 @@ body.authenticated .auth-screen{display:none}
 <section class="auth-screen" id="authScreen">
   <div class="auth-shell">
     <div class="auth-showcase">
-      <div><span class="logo">T</span><div style="margin-top:44px"><h2>Smarter management.<br>Stronger trust.</h2><p>A secure workspace for managing customer records, savings operations and business activity.</p><div class="auth-points"><span>Authorised staff access</span><span>Protected customer information</span><span>Clear operational oversight</span></div></div></div>
+      <div><span class="logo" style="font-size:18px;padding:11px 16px;letter-spacing:.2px">Trust Micro-Credit</span><div style="margin-top:44px"><h2>Smarter management.<br>Stronger trust.</h2><p>A secure workspace for managing customer records, savings operations and business activity.</p><div class="auth-points"><span>Authorised staff access</span><span>Protected customer information</span><span>Clear operational oversight</span></div></div></div>
       <div class="auth-showcase-foot">TRUST MICRO-CREDIT · STAFF PORTAL</div>
     </div>
     <div class="auth-card">
-    <div class="auth-brand"><span class="logo">T</span><div><b>Trust Micro-Credit</b><div class="muted">Owner: Philemon Agodo Tetteh</div></div></div>
-    <h1>Welcome back</h1>
-    <p>Sign in to continue to your secure workspace.</p>
+    <h1>Sign in</h1>
     <form id="loginForm">
-      <div class="auth-field"><label for="loginEmail">Owner email</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your invited email"></div>
-      <div class="auth-field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg id="passwordEyeIcon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-      <button class="auth-submit" id="loginButton" type="submit">Sign in securely</button>
+      <div class="auth-field"><label for="loginEmail">Username or email</label><input id="loginEmail" type="text" autocomplete="username" required placeholder="Username or email"></div>
+      <div class="auth-field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg id="passwordEyeIcon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <button class="auth-submit" id="loginButton" type="submit">Sign in</button>
     </form>
     <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
     <div class="auth-note">🔒 Authorised staff access only. Secure sign-in is managed by Supabase Authentication.</div>
@@ -169,7 +167,7 @@ body.authenticated .auth-screen{display:none}
       await client.auth.signOut();
     } finally {
       button.disabled = false;
-      button.textContent = "Sign in securely";
+      button.textContent = "Sign in";
     }
   });
   (async () => {
