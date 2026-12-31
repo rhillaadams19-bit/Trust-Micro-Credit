@@ -33,7 +33,7 @@ body.authenticated .auth-screen{display:none}
     <div class="auth-card">
     <h1>Sign in</h1>
     <form id="loginForm">
-      <div class="auth-field"><label for="loginEmail">Username or email</label><input id="loginEmail" type="text" autocomplete="username" required placeholder="Username or email"></div>
+      <div class="auth-field"><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required placeholder="Enter your username"></div>
       <div class="auth-field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg id="passwordEyeIcon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="auth-submit" id="loginButton" type="submit">Sign in</button>
     </form>
@@ -145,7 +145,7 @@ body.authenticated .auth-screen{display:none}
         const { error: signOutError } = await client.auth.signOut();
         if (signOutError) { logout.disabled = false; alert("Could not sign out. Please try again."); return; }
         document.body.classList.remove("authenticated");
-        document.getElementById("loginEmail").value = user.email || "";
+        document.getElementById("loginUsername").value = "";
         showMessage("You have signed out.");
       });
       document.querySelector(".top").appendChild(logout);
@@ -157,11 +157,16 @@ body.authenticated .auth-screen{display:none}
     button.textContent = "Signing in…";
     showMessage("");
     try {
-      const email = document.getElementById("loginEmail").value.trim();
+      const username = document.getElementById("loginUsername").value.trim();
       const password = document.getElementById("loginPassword").value;
-      const { data, error } = await client.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await openOwnerWorkspace(data.user);
+      const { data, error } = await client.functions.invoke("username-login", {
+        body: { username, password }
+      });
+      if (error) throw new Error("Invalid username or password.");
+      if (!data?.session) throw new Error(data?.error || "Sign-in failed. Check your details and try again.");
+      const { data: sessionData, error: sessionError } = await client.auth.setSession(data.session);
+      if (sessionError) throw sessionError;
+      await openOwnerWorkspace(sessionData.user);
     } catch (error) {
       showMessage(error.message || "Sign-in failed. Check your details and try again.");
       await client.auth.signOut();
