@@ -61,7 +61,19 @@ body.authenticated .auth-screen{display:none}
 <div class="actions" style="margin-top:15px"><button class="btn" id="depositSubmit" type="submit">Record pending deposit</button><button class="btn alt" type="reset">Clear</button></div><p id="depositMessage" class="hint" role="status" aria-live="polite"></p></form></div>
 <div class="section" style="margin-top:22px"><h2>Recent deposit records</h2><button class="btn alt" id="refreshDeposits" type="button">Refresh</button></div>
 <div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="depositRows"><tr><td colspan="6">Sign in to load records.</td></tr></tbody></table></div>
-<p class="hint">Pending records are not included in savings balances or collection totals.</p></section>
+<p class="hint">Pending records are not included in savings balances or collection totals.</p>
+<div class="section" style="margin-top:28px"><h2>Customer withdrawals</h2><span class="tag">Approval required</span></div>
+<div class="notice"><b>Withdrawal control:</b> This creates a pending request only. Staff must verify the customer's identity, available balance, and approval authority before any payout. No money is transferred by this form.</div>
+<div class="card"><h3>Record a withdrawal request</h3><form id="withdrawalForm"><div class="formgrid">
+<div class="field"><label>Customer account number *</label><input id="withdrawalAccount" inputmode="numeric" maxlength="12" pattern="3005[0-9]{8}" required placeholder="3005XXXXXXXX"></div>
+<div class="field"><label>Withdrawal amount (GH₵) *</label><input id="withdrawalAmount" type="number" min="0.01" max="1000000" step="0.01" required placeholder="0.00"></div>
+<div class="field"><label>Payout method *</label><select id="withdrawalMethod" required><option value="">Select method</option><option value="cash">Cash at branch</option><option value="mobile_money">Mobile Money</option><option value="bank_transfer">Bank transfer</option></select></div>
+<div class="field"><label>Destination details</label><input id="withdrawalDestination" placeholder="Mobile Money number or bank details"></div>
+<div class="field full"><label>Reason / notes (optional)</label><textarea id="withdrawalNotes" rows="2" placeholder="Customer request details"></textarea></div>
+</div><p class="hint">Destination details are required for Mobile Money and bank transfer. Confirm them with the customer before saving.</p>
+<div class="actions" style="margin-top:15px"><button class="btn" id="withdrawalSubmit" type="submit">Record pending withdrawal</button><button class="btn alt" type="reset">Clear</button></div><p id="withdrawalMessage" class="hint" role="status" aria-live="polite"></p></form></div>
+<div class="section" style="margin-top:22px"><h2>Recent withdrawal requests</h2><button class="btn alt" id="refreshWithdrawals" type="button">Refresh</button></div>
+<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody id="withdrawalRows"><tr><td colspan="5">Sign in to load requests.</td></tr></tbody></table></div></section>
 <section class="page" id="expenses"><div class="section"><h2>Business expenses</h2><span class="tag">Demo only</span></div><div class="card"><h3>Record a business expense</h3><form id="expenseForm"><div class="formgrid"><div class="field"><label>Category</label><select><option>Transport</option><option>Rent</option><option>Salaries</option><option>Electricity / water</option><option>Internet / airtime</option><option>Stationery / printing</option><option>Maintenance</option><option>Other</option></select></div><div class="field"><label>Amount (GH₵)</label><input type="number" min="0" step=".01" required placeholder="0.00"></div><div class="field"><label>Date</label><input type="date"></div><div class="field"><label>Receipt / proof</label><input type="file" disabled></div><div class="field full"><label>Description</label><textarea rows="3" placeholder="Expense details"></textarea></div></div><div class="actions" style="margin-top:16px"><button class="btn">Preview expense</button></div></form><p class="hint">Business expenses are kept separate from customer savings funds.</p></div></section>
 <section class="page" id="reports"><div class="section"><h2>Reports</h2></div><div class="grid"><div class="card"><div class="muted">Weekly collections</div><div class="stat">GH₵ 4,620</div><div class="muted">Demo data</div></div><div class="card"><div class="muted">Monthly expenses</div><div class="stat">GH₵ 2,340</div><div class="muted">Demo data</div></div></div><div class="card"><h3>Reporting centre</h3><p class="hint">Reports will be populated from verified savings transactions and approved expenses when those workflows are enabled.</p></div></section>
 <section class="page" id="activity"><div class="section"><h2>Activity history</h2></div><div class="card">Server-controlled audit logging will be expanded before live financial operations are enabled.</div></section>
@@ -200,6 +212,25 @@ document.addEventListener('trust:ready',()=>{loadDashboard();});
   finally{submit.disabled=false;submit.textContent='Submit registration';}
  });render();
 })();
+
+
+async function loadWithdrawals(){
+ const body=$('withdrawalRows');if(!body)return;body.replaceChildren();
+ const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,transaction_status,created_at,customer_accounts(account_number)').eq('transaction_type','withdrawal').order('created_at',{ascending:false}).limit(100);
+ if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load requests: '+error.message);c.colSpan=5;body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No withdrawal requests yet.');c.colSpan=5;body.append(tr);return;}
+ for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);body.append(tr);}
+}
+$('refreshWithdrawals')?.addEventListener('click',loadWithdrawals);
+$('withdrawalMethod')?.addEventListener('change',()=>{$('withdrawalDestination').required=$('withdrawalMethod').value!=='cash'&&$('withdrawalMethod').value!=='';});
+$('withdrawalForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('withdrawalMessage'),btn=$('withdrawalSubmit');if(!window.trustStaff){msg.textContent='Please sign in again.';return;}
+ btn.disabled=true;btn.textContent='Saving…';msg.textContent='';
+ const payload={account_number:$('withdrawalAccount').value.trim(),amount:Number($('withdrawalAmount').value),payment_method:$('withdrawalMethod').value,destination_details:$('withdrawalDestination').value.trim(),notes:$('withdrawalNotes').value.trim()};
+ try{const {data,error}=await db.functions.invoke('record-pending-withdrawal',{body:payload});if(error)throw new Error(data&&data.error||error.message||'Could not save withdrawal request.');msg.textContent=data&&data.message||'Withdrawal request saved as pending.';e.target.reset();await loadWithdrawals();}
+ catch(err){msg.textContent=err.message||'Withdrawal request could not be recorded.';}
+ finally{btn.disabled=false;btn.textContent='Record pending withdrawal';}
+});
 
 async function loadDeposits(){
  const body=$('depositRows');if(!body)return;body.replaceChildren();
