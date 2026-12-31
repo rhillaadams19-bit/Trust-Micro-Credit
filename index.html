@@ -198,7 +198,7 @@ const customerEditableFields=[
 ];
 async function openCustomerDetails(id){
  const panel=$('customerDetailsPanel'),form=$('customerDetailsForm'),message=$('customerDetailsMessage');
- panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});message.textContent='Loading customer details…';form.replaceChildren();
+ panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});message.textContent='Loading customer details…';$('customerDetailsFields').replaceChildren();
  const {data,error}=await db.from('customers').select('id,first_name,last_name,phone_number,occupation,region,location,landmark,digital_address,residential_address,dependants_count,next_of_kin_full_name,next_of_kin_phone,next_of_kin_relationship,registration_status,rejection_reason,created_at,reviewed_at,customer_accounts(account_number,account_status,minimum_opening_deposit)').eq('id',id).single();
  if(error){message.textContent='Could not load details: '+error.message;return;}
  $('customerDetailsTitle').textContent=[data.first_name,data.last_name].filter(Boolean).join(' ')+' · Customer details';
@@ -210,9 +210,9 @@ async function openCustomerDetails(id){
   const lab=document.createElement('label');lab.textContent=label;wrap.append(lab);
   let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=2;}else{input=document.createElement('input');input.type=type;}
   input.name=key;input.value=data[key]??'';if(key==='dependants_count'){input.min='0';input.step='1';}
-  wrap.append(input);form.append(wrap);
+  wrap.append(input);$('customerDetailsFields').append(wrap);
  }
- const audit=document.createElement('div');audit.className='hint full';audit.textContent='Registered: '+new Date(data.created_at).toLocaleString()+(data.reviewed_at?' · Reviewed: '+new Date(data.reviewed_at).toLocaleString():'')+(data.rejection_reason?' · Rejection reason: '+data.rejection_reason:'');form.append(audit);
+ const audit=document.createElement('div');audit.className='hint full';audit.textContent='Registered: '+new Date(data.created_at).toLocaleString()+(data.reviewed_at?' · Reviewed: '+new Date(data.reviewed_at).toLocaleString():'')+(data.rejection_reason?' · Rejection reason: '+data.rejection_reason:'');$('customerDetailsFields').append(audit);
  message.textContent='Review the details and save any corrections. Identity-document fields are restricted and are not editable here.';
 }
 $('customerDetailsClose')?.addEventListener('click',()=>{$('customerDetailsPanel').hidden=true;});
