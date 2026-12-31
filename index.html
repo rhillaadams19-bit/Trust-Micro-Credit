@@ -15,7 +15,7 @@
 body:not(.authenticated) .side,body:not(.authenticated) .main{display:none}
 body.authenticated .auth-screen{display:none}
 @media(max-width:520px){.auth-card{padding:23px}}
-.reg-progress{height:7px;background:#fff0e4;border-radius:20px;overflow:hidden;margin:8px 0 10px}.reg-progress-fill{height:100%;width:25%;background:#f47721;border-radius:20px;transition:width .2s}.reg-step-label{font-size:13px;font-weight:750;color:#b45309;margin-bottom:20px}.reg-step[hidden]{display:none!important}.reg-error{color:#b42318;font-size:13px;min-height:20px;margin-top:10px}.reg-actions{margin-top:12px}.reg-actions button:disabled{opacity:.45;cursor:not-allowed}.customer-preview{border:1px solid var(--line);border-radius:12px;overflow:hidden}.preview-row{display:flex;justify-content:space-between;gap:15px;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}.preview-row:last-child{border-bottom:0}.preview-row b{color:#65707d}.preview-row span{text-align:right;overflow-wrap:anywhere}</style></head><body>
+.reg-progress{height:7px;background:#fff0e4;border-radius:20px;overflow:hidden;margin:8px 0 10px}.reg-progress-fill{height:100%;width:25%;background:#f47721;border-radius:20px;transition:width .2s}.reg-step-label{font-size:13px;font-weight:750;color:#b45309;margin-bottom:20px}.reg-step[hidden]{display:none!important}.reg-error{color:#b42318;font-size:13px;min-height:20px;margin-top:10px}.reg-actions{margin-top:12px}.reg-actions button:disabled{opacity:.45;cursor:not-allowed}.customer-details-panel{scroll-margin-top:18px}.customer-preview{border:1px solid var(--line);border-radius:12px;overflow:hidden}.preview-row{display:flex;justify-content:space-between;gap:15px;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13px}.preview-row:last-child{border-bottom:0}.preview-row b{color:#65707d}.preview-row span{text-align:right;overflow-wrap:anywhere}</style></head><body>
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-brand"><span class="logo">T</span><div><b>Trust Micro-Credit</b><div class="muted">Owner: Philemon Agodo Tetteh</div></div></div>
@@ -47,7 +47,7 @@ body.authenticated .auth-screen{display:none}
 <div class="reg-step" data-step="2" hidden><div class="formgrid"><div class="field"><label>Next of kin full name</label><input name="Next of kin full name" placeholder="Full name"></div><div class="field"><label>Next of kin phone</label><input name="Next of kin phone" type="tel" placeholder="Phone number"></div><div class="field full"><label>Relationship</label><input name="Relationship" placeholder="Relationship to next of kin"></div></div></div>
 <div class="reg-step" data-step="3" hidden><h3>Review customer details</h3><p class="hint">Check the information below. Use Back to make corrections before submitting.</p><div id="customerPreview" class="customer-preview"></div></div>
 <div class="reg-error" id="regError" role="alert"></div><div class="actions reg-actions"><button class="btn alt" id="regBack" type="button" disabled>← Back</button><button class="btn" id="regNext" type="button">Next →</button><button class="btn" id="regSubmit" type="submit" hidden>Submit registration</button><button class="btn alt" id="regClear" type="button">Clear form</button></div></form><p class="hint">After secure backend integration, submissions will enter owner review. Account numbers will only be generated after approval.</p></div></section>
-<section class="page" id="customers"><div class="section"><h2>Customer records</h2><button class="btn" data-go="register">＋ Register customer</button></div><div class="table"><table><thead><tr><th>Customer</th><th>Account number</th><th>Phone</th><th>Date registered</th><th>Status</th><th>Review</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading records…</td></tr></tbody></table></div><p class="hint" id="customerListMessage" role="status"></p></section>
+<section class="page" id="customers"><div class="section"><h2>Customer records</h2><button class="btn" data-go="register">＋ Register customer</button></div><div class="table"><table><thead><tr><th>Customer</th><th>Account number</th><th>Phone</th><th>Date registered</th><th>Status</th><th>Review</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading records…</td></tr></tbody></table></div><p class="hint" id="customerListMessage" role="status"></p><div class="card customer-details-panel" id="customerDetailsPanel" hidden style="margin-top:18px"><div class="section"><div><h2 id="customerDetailsTitle">Customer details</h2><p class="hint" id="customerDetailsMeta"></p></div><button class="btn alt" id="customerDetailsClose" type="button">Close</button></div><form id="customerDetailsForm"><input id="customerDetailsId" type="hidden"><div class="formgrid" id="customerDetailsFields"></div><div class="actions" style="margin-top:15px"><button class="btn" id="customerDetailsSave" type="submit">Save customer updates</button></div><p class="hint" id="customerDetailsMessage" role="status" aria-live="polite"></p></form></div></section>
 <section class="page" id="savings">
 <div class="section"><h2>Savings management · Deposits</h2><span class="tag">Pending verification only</span></div>
 <div class="notice"><b>Important:</b> This screen records deposit requests as pending only. It does not confirm receipt of money, update balances, or process Mobile Money. Use test information only until account activation and independent verification are completed.</div>
@@ -181,14 +181,51 @@ async function loadCustomers(){
  for(const c of data){
   const tr=document.createElement('tr');td(tr,[c.first_name,c.last_name].filter(Boolean).join(' '));const account=Array.isArray(c.customer_accounts)?c.customer_accounts[0]:c.customer_accounts;td(tr,account?.account_number||'Not issued');td(tr,c.phone_number);td(tr,new Date(c.created_at).toLocaleDateString());
   const s=td(tr,'');const tag=document.createElement('span');tag.className='tag'+(c.registration_status==='approved'?' green':'');tag.textContent=c.registration_status;s.append(tag);
-  const action=td(tr,'');
+  const action=td(tr,'');const view=document.createElement('button');view.className='btn alt';view.type='button';view.textContent='View / Update';view.onclick=()=>openCustomerDetails(c.id);action.append(view);
   if(canReview()&&c.registration_status==='pending'){
-   const yes=document.createElement('button');yes.className='btn';yes.type='button';yes.textContent='Approve';yes.style.marginRight='6px';yes.onclick=()=>reviewCustomer(c.id,'approved');
-   const no=document.createElement('button');no.className='btn alt';no.type='button';no.textContent='Reject';no.onclick=()=>reviewCustomer(c.id,'rejected');action.append(yes,no);
-  }else action.textContent=c.registration_status==='pending'?'Awaiting owner review':'—';
+   const yes=document.createElement('button');yes.className='btn';yes.type='button';yes.textContent='Verify & Approve';yes.style.marginLeft='6px';yes.onclick=()=>reviewCustomer(c.id,'approved');
+   const no=document.createElement('button');no.className='btn alt';no.type='button';no.textContent='Reject';no.style.marginLeft='6px';no.onclick=()=>reviewCustomer(c.id,'rejected');action.append(yes,no);
+  }else if(c.registration_status==='pending'){const wait=document.createElement('span');wait.className='hint';wait.textContent=' Owner review pending';action.append(wait);}
   body.append(tr);
  }
 }
+const customerEditableFields=[
+ ['first_name','First name','text'],['last_name','Last name','text'],['phone_number','Phone number','tel'],
+ ['occupation','Occupation','text'],['region','Region','text'],['location','District / town','text'],
+ ['residential_address','Residential address','textarea'],['digital_address','Digital address','text'],['landmark','Landmark','text'],
+ ['dependants_count','Number of dependants','number'],['next_of_kin_full_name','Next of kin full name','text'],
+ ['next_of_kin_phone','Next of kin phone','tel'],['next_of_kin_relationship','Relationship','text']
+];
+async function openCustomerDetails(id){
+ const panel=$('customerDetailsPanel'),form=$('customerDetailsForm'),message=$('customerDetailsMessage');
+ panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});message.textContent='Loading customer details…';form.replaceChildren();
+ const {data,error}=await db.from('customers').select('id,first_name,last_name,phone_number,occupation,region,location,landmark,digital_address,residential_address,dependants_count,next_of_kin_full_name,next_of_kin_phone,next_of_kin_relationship,registration_status,rejection_reason,created_at,reviewed_at,customer_accounts(account_number,account_status,minimum_opening_deposit)').eq('id',id).single();
+ if(error){message.textContent='Could not load details: '+error.message;return;}
+ $('customerDetailsTitle').textContent=[data.first_name,data.last_name].filter(Boolean).join(' ')+' · Customer details';
+ const account=Array.isArray(data.customer_accounts)?data.customer_accounts[0]:data.customer_accounts;
+ $('customerDetailsMeta').textContent='Registration: '+data.registration_status+' · Account: '+(account?.account_number||'Not issued')+' · Account status: '+(account?.account_status||'Not created');
+ $('customerDetailsId').value=id;
+ for(const [key,label,type] of customerEditableFields){
+  const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');
+  const lab=document.createElement('label');lab.textContent=label;wrap.append(lab);
+  let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=2;}else{input=document.createElement('input');input.type=type;}
+  input.name=key;input.value=data[key]??'';if(key==='dependants_count'){input.min='0';input.step='1';}
+  wrap.append(input);form.append(wrap);
+ }
+ const audit=document.createElement('div');audit.className='hint full';audit.textContent='Registered: '+new Date(data.created_at).toLocaleString()+(data.reviewed_at?' · Reviewed: '+new Date(data.reviewed_at).toLocaleString():'')+(data.rejection_reason?' · Rejection reason: '+data.rejection_reason:'');form.append(audit);
+ message.textContent='Review the details and save any corrections. Identity-document fields are restricted and are not editable here.';
+}
+$('customerDetailsClose')?.addEventListener('click',()=>{$('customerDetailsPanel').hidden=true;});
+$('customerDetailsForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,button=$('customerDetailsSave'),payload={customer_id:$('customerDetailsId').value};
+ for(const [key] of customerEditableFields){const el=form.elements.namedItem(key);payload[key]=key==='dependants_count'?Number(el.value):el.value.trim();}
+ button.disabled=true;$('customerDetailsMessage').textContent='Saving changes…';
+ const {data,error}=await db.functions.invoke('update-customer-details',{body:payload});
+ button.disabled=false;
+ if(error){$('customerDetailsMessage').textContent=data?.error||error.message||'Could not update customer.';return;}
+ $('customerDetailsMessage').textContent='Customer details updated successfully.';
+ await Promise.all([loadCustomers(),loadDashboard()]);
+});
 async function reviewCustomer(id,status){
  let reason=null;if(status==='rejected'){reason=prompt('Reason for rejecting this registration:');if(!reason||!reason.trim())return;}
  const {error}=await db.from('customers').update({registration_status:status,reviewed_by:window.trustStaff.id,reviewed_at:new Date().toISOString(),rejection_reason:reason}).eq('id',id).eq('registration_status','pending');
