@@ -83,13 +83,44 @@ body.authenticated .auth-screen{display:none}
 }
 
 
-/* Keep mobile navigation items grouped at the left and wrap onto new lines */
+/* Keep every navigation bubble in a vertical left sidebar on phones */
 @media(max-width:700px){
- .nav{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;overflow:visible;white-space:normal;gap:7px;padding:2px 1px 7px}
- .nav>button,.nav>.nav-group{flex:0 0 auto}
- .nav>button{white-space:normal}
- .nav-group{position:relative}
- .side{max-height:none}
+ .side{position:fixed;top:0;left:0;inset:0 auto 0 0;width:148px;height:100dvh;max-height:100dvh;padding:12px 8px 10px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);border-bottom:0;z-index:40}
+ .brand{padding:2px 2px 14px;justify-content:flex-start;gap:6px;align-items:center}
+ .brand .logo-mark{width:30px;height:30px;flex:0 0 30px}
+ .brand .brand-name{display:block;font-size:13px;letter-spacing:-.3px;line-height:1.15}
+ .side>.label{display:block;font-size:9px;padding:4px 5px 8px}
+ .sidefoot{display:none}
+ .nav{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:7px;overflow:visible;padding:0;white-space:normal}
+ .nav>button,.nav>.nav-group{width:100%;min-width:0}
+ .nav button{width:100%;text-align:left;padding:9px 8px;font-size:10.5px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;border-radius:15px}
+ .nav .enquiries-toggle{display:flex;justify-content:space-between;gap:3px}
+ .nav .enquiries-toggle span{display:inline!important}
+ .nav-group{position:static;display:grid;gap:5px}
+ .submenu,.submenu[hidden]{position:static;display:grid;min-width:0;max-width:100%;padding:0 0 0 7px;border:0;border-radius:0;box-shadow:none;background:transparent;white-space:normal}
+ .submenu[hidden]{display:none}
+ .nav .submenu button{font-size:9.5px;padding:7px 6px;border-radius:10px}
+ .main{width:calc(100% - 148px);margin-left:148px;padding:13px 9px;min-width:0}
+ .top{gap:8px;align-items:flex-start;flex-wrap:wrap}
+ .top h1{font-size:19px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .twocol{grid-template-columns:minmax(0,1fr);gap:9px}
+ .card{padding:11px}
+ .stat{font-size:19px}
+ .welcome{padding:14px}
+ .welcome h2{font-size:19px}
+ .section{gap:8px;flex-wrap:wrap}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .full{grid-column:auto}
+ table{min-width:500px}
+ .logout{right:9px;bottom:9px;padding:8px 10px;font-size:11px}
+}
+@media(max-width:380px){
+ .side{width:136px;padding-left:7px;padding-right:7px}
+ .main{width:calc(100% - 136px);margin-left:136px;padding:11px 7px}
+ .brand .brand-name{font-size:12px}
+ .nav button{font-size:10px;padding:8px 7px}
+ .nav .submenu button{font-size:9px}
 }
 
 </style></head><body>
