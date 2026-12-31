@@ -207,9 +207,7 @@ async function openCustomerDetails(id){
  const balanceBox=$('customerCurrentBalance');
  if(account?.account_number){const {data:balance,error:balanceError}=await db.from('account_balances').select('available_balance').eq('customer_id',id).maybeSingle();balanceBox.textContent=balanceError?'Balance unavailable':new Intl.NumberFormat('en-GH',{style:'currency',currency:'GHS'}).format(Number(balance?.available_balance||0));}
  else balanceBox.textContent='No account issued';
- const identity=$('customerIdentityStatus');
- const hasCard=Boolean(data.ghana_card_number_encrypted),hasPhoto=Boolean(data.passport_photo_path);
- identity.textContent='Ghana Card: '+(hasCard?'Encrypted record exists; secure viewing is not configured.':'Not on file')+' · Passport photo: '+(hasPhoto?'File path exists; secure image access is not configured.':'Not on file');
+ $('customerIdentityStatus').textContent='No Ghana Card records or passport photos are currently stored. Secure document upload and authorised viewing must be configured before these documents can be displayed.';
  $('customerDetailsId').value=id;
  for(const [key,label,type] of customerEditableFields){
   const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');
