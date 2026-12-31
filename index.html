@@ -57,11 +57,11 @@ body.authenticated .auth-screen{display:none}
 <div class="field"><label>Payment method *</label><select id="depositMethod" required><option value="">Select method</option><option value="cash">Cash</option><option value="mobile_money">Mobile Money</option><option value="bank_transfer">Bank transfer</option></select></div>
 <div class="field"><label>Payment reference</label><input id="depositReference" placeholder="Required for Mobile Money / bank transfer"></div>
 <div class="field full"><label>Notes (optional)</label><textarea id="depositNotes" rows="2" placeholder="Brief transaction note"></textarea></div>
-</div><p class="hint">Only active Trust accounts are accepted. Transfer references are recorded for later independent verification.</p>
+</div><p class="hint">Pending accounts may make one opening deposit of at least GH₵30. Active accounts may make ordinary deposits. All deposits remain pending until a different authorised verifier confirms receipt.</p>
 <div class="actions" style="margin-top:15px"><button class="btn" id="depositSubmit" type="submit">Record pending deposit</button><button class="btn alt" type="reset">Clear</button></div><p id="depositMessage" class="hint" role="status" aria-live="polite"></p></form></div>
 <div class="section" style="margin-top:22px"><h2>Recent deposit records</h2><button class="btn alt" id="refreshDeposits" type="button">Refresh</button></div>
-<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="depositRows"><tr><td colspan="6">Sign in to load records.</td></tr></tbody></table></div>
-<p class="hint">Pending records are not included in savings balances or collection totals.</p>
+<div class="table"><table><thead><tr><th>Date</th><th>Account</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th><th>Verification</th></tr></thead><tbody id="depositRows"><tr><td colspan="6">Sign in to load records.</td></tr></tbody></table></div>
+<p class="hint">Only independently verified deposits contribute to the account balance. Opening deposits activate the account after verification.</p>
 <div class="section" style="margin-top:28px"><h2>Customer withdrawals</h2><span class="tag">Approval required</span></div>
 <div class="notice"><b>Withdrawal control:</b> This creates a pending request only. Staff must verify the customer's identity, available balance, and approval authority before any payout. No money is transferred by this form.</div>
 <div class="card"><h3>Record a withdrawal request</h3><form id="withdrawalForm"><div class="formgrid">
@@ -174,12 +174,12 @@ async function loadDashboard(){
 }
 async function loadCustomers(){
  const body=$('customerRows'),msg=$('customerListMessage');body.replaceChildren();msg.textContent='Loading…';
- const {data,error}=await db.from('customers').select('id,first_name,last_name,phone_number,registration_status,created_at').order('created_at',{ascending:false}).limit(500);
+ const {data,error}=await db.from('customers').select('id,first_name,last_name,phone_number,registration_status,created_at,customer_accounts(account_number,account_status)').order('created_at',{ascending:false}).limit(500);
  if(error){msg.textContent='Could not load records: '+error.message;return;}
  msg.textContent=data.length+' customer record(s).';
  if(!data.length){const tr=document.createElement('tr'),cell=td(tr,'No customer registrations yet.');cell.colSpan=6;body.append(tr);return;}
  for(const c of data){
-  const tr=document.createElement('tr');td(tr,[c.first_name,c.last_name].filter(Boolean).join(' '));td(tr,'Not assigned');td(tr,c.phone_number);td(tr,new Date(c.created_at).toLocaleDateString());
+  const tr=document.createElement('tr');td(tr,[c.first_name,c.last_name].filter(Boolean).join(' '));const account=Array.isArray(c.customer_accounts)?c.customer_accounts[0]:c.customer_accounts;td(tr,account?.account_number||'Not issued');td(tr,c.phone_number);td(tr,new Date(c.created_at).toLocaleDateString());
   const s=td(tr,'');const tag=document.createElement('span');tag.className='tag'+(c.registration_status==='approved'?' green':'');tag.textContent=c.registration_status;s.append(tag);
   const action=td(tr,'');
   if(canReview()&&c.registration_status==='pending'){
@@ -193,7 +193,7 @@ async function reviewCustomer(id,status){
  let reason=null;if(status==='rejected'){reason=prompt('Reason for rejecting this registration:');if(!reason||!reason.trim())return;}
  const {error}=await db.from('customers').update({registration_status:status,reviewed_by:window.trustStaff.id,reviewed_at:new Date().toISOString(),rejection_reason:reason}).eq('id',id).eq('registration_status','pending');
  if(error){alert('Could not update registration: '+error.message);return;}
- await Promise.all([loadCustomers(),loadDashboard()]);alert('Registration '+status+'. No account number has been assigned.');
+ await Promise.all([loadCustomers(),loadDashboard()]);if(status==='approved'){const {data:account}=await db.from('customer_accounts').select('account_number,account_status').eq('customer_id',id).maybeSingle();alert(account?'Registration approved. Account number: '+account.account_number+' (Pending opening deposit).':'Registration approved, but account creation needs checking.');}else{alert('Registration rejected.');}
 }
 document.addEventListener('trust:ready',()=>{loadDashboard();});
 (()=>{
@@ -220,7 +220,7 @@ async function loadWithdrawals(){
  const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,transaction_status,created_at,customer_accounts(account_number)').eq('transaction_type','withdrawal').order('created_at',{ascending:false}).limit(100);
  if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load requests: '+error.message);c.colSpan=5;body.append(tr);return;}
  if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No withdrawal requests yet.');c.colSpan=5;body.append(tr);return;}
- for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);body.append(tr);}
+ for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status+(item.is_opening_deposit?' · opening':'');st.append(tag);const action=td(tr,'');if(item.transaction_status==='pending'&&canReview()&&item.recorded_by!==window.trustStaff?.id){const verify=document.createElement('button');verify.className='btn';verify.type='button';verify.textContent='Verify';verify.onclick=()=>verifyDeposit(item.id);action.append(verify);}else if(item.transaction_status==='pending'&&item.recorded_by===window.trustStaff?.id){action.textContent='Different verifier required';}else{action.textContent='—';}body.append(tr);}
 }
 $('refreshWithdrawals')?.addEventListener('click',loadWithdrawals);
 $('withdrawalMethod')?.addEventListener('change',()=>{$('withdrawalDestination').required=$('withdrawalMethod').value!=='cash'&&$('withdrawalMethod').value!=='';});
@@ -235,12 +235,12 @@ $('withdrawalForm')?.addEventListener('submit',async e=>{
 
 async function loadDeposits(){
  const body=$('depositRows');if(!body)return;body.replaceChildren();
- const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,provider_reference,transaction_status,created_at,customer_accounts(account_number)').eq('transaction_type','deposit').order('created_at',{ascending:false}).limit(100);
- if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load deposits: '+error.message);c.colSpan=6;body.append(tr);return;}
- if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No deposit records yet.');c.colSpan=6;body.append(tr);return;}
+ const {data,error}=await db.from('savings_transactions').select('id,amount,payment_method,provider_reference,transaction_status,created_at,recorded_by,is_opening_deposit,customer_accounts(account_number)').eq('transaction_type','deposit').order('created_at',{ascending:false}).limit(100);
+ if(error){const tr=document.createElement('tr'),c=td(tr,'Could not load deposits: '+error.message);c.colSpan=7;body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),c=td(tr,'No deposit records yet.');c.colSpan=7;body.append(tr);return;}
  for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());td(tr,item.customer_accounts&&item.customer_accounts.account_number||'Account');td(tr,'GH₵ '+Number(item.amount).toFixed(2));td(tr,(item.payment_method||'').replace('_',' '));td(tr,item.provider_reference||'—');const st=td(tr,'');const tag=document.createElement('span');tag.className='tag';tag.textContent=item.transaction_status;st.append(tag);body.append(tr);}
 }
-$('refreshDeposits')?.addEventListener('click',loadDeposits);
+async function verifyDeposit(id){const note=prompt('Confirm how you verified receipt of the money (e.g. cash counted, or provider transaction checked):');if(!note||note.trim().length<5)return;const {data,error}=await db.functions.invoke('verify-pending-deposit',{body:{transaction_id:id,verification_note:note.trim()}});if(error){alert(data?.error||error.message||'Verification failed.');return;}alert(data?.message||'Deposit verified.');await Promise.all([loadDeposits(),loadCustomers(),loadDashboard()]);}\n$('refreshDeposits')?.addEventListener('click',loadDeposits);
 $('depositMethod')?.addEventListener('change',()=>{$('depositReference').required=$('depositMethod').value!=='cash'&&$('depositMethod').value!=='';});
 $('depositForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const msg=$('depositMessage'),btn=$('depositSubmit');if(!window.trustStaff){msg.textContent='Please sign in again.';return;}
