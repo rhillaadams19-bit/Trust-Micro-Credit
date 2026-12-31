@@ -57,7 +57,7 @@ body.authenticated .auth-screen{display:none}
 <div id="enquiryResult" hidden>
 <div class="customer-preview" style="padding:14px;margin-top:12px">
 <div class="section"><h3 id="enquiryCustomerName">Customer account</h3><span class="tag" id="enquiryAccountStatus"></span></div>
-<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="muted">Account number</div><b id="enquiryAccountNumber"></b></div><div><div class="muted">Phone</div><b id="enquiryPhone"></b></div><div><div class="muted">Available balance</div><div class="stat" id="enquiryBalance"></div></div><div><div class="muted">Customer ID</div><b id="enquiryCustomerId"></b></div></div>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="muted">Account number</div><b id="enquiryAccountNumber"></b></div><div><div class="muted">Phone</div><b id="enquiryPhone"></b></div><div><div class="muted">Available balance</div><div class="stat" id="enquiryBalance"></div></div><div><div class="muted">Customer ID</div><b id="enquiryCustomerId"></b></div><div><div class="muted">Region / district</div><b id="enquiryLocation"></b></div><div><div class="muted">Residential address</div><b id="enquiryAddress"></b></div><div><div class="muted">Digital address</div><b id="enquiryDigitalAddress"></b></div><div><div class="muted">Registration status</div><b id="enquiryRegistrationStatus"></b></div></div>
 </div>
 <div class="section" style="margin-top:18px"><h3>Account statement</h3><button class="btn alt" type="button" id="printStatement">Print statement</button></div>
 <div class="table"><table id="statementTable"><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead><tbody id="statementRows"></tbody></table></div>
@@ -346,7 +346,7 @@ async function runAccountEnquiry(){
  $('enquiryAccountStatus').textContent=account.account_status||'Unknown';
  $('enquiryAccountNumber').textContent=account.account_number;
  $('enquiryPhone').textContent=customer.phone_number||'—';
- $('enquiryCustomerId').textContent=customer.id;
+ $('enquiryCustomerId').textContent=customer.id;$('enquiryLocation').textContent=[customer.region,customer.location].filter(Boolean).join(' / ')||'—';$('enquiryAddress').textContent=customer.residential_address||'—';$('enquiryDigitalAddress').textContent=customer.digital_address||'—';$('enquiryRegistrationStatus').textContent=customer.registration_status||'—';
  const {data:balance,error:balanceError}=await db.from('account_balances').select('available_balance').eq('account_id',account.id).maybeSingle();
  $('enquiryBalance').textContent=balanceError?'Unavailable':new Intl.NumberFormat('en-GH',{style:'currency',currency:'GHS'}).format(Number(balance?.available_balance||0));
  const rows=$('statementRows');rows.replaceChildren();
