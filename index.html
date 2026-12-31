@@ -268,7 +268,7 @@ async function uploadIdentityDoc(kind,inputId){
 }
 async function viewIdentityDoc(kind){
  if(!canReview()){alert('Only owner or system administrator can view identity documents.');return;}
- try{const result=await identityAction({action:'get_document_url',customer_id:$('customerDetailsId').value,document_type:kind});window.open(result.signed_url,'_blank','noopener,noreferrer');}
+ try{const result=await identityAction({action:'get_document_url',customer_id:$('customerDetailsId').value,document_type:kind});const link=document.createElement('a');link.href=result.signed_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open secure document (link expires in 60 seconds)';$('customerIdentityStatus').replaceChildren(link);}
  catch(err){$('customerIdentityStatus').textContent=err.message;}
 }
 $('saveGhanaCard')?.addEventListener('click',saveGhanaCard);
