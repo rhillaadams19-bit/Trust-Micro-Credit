@@ -1,21 +1,16 @@
-# Trust Micro-Credit — Customer Portal
+# Trust Micro-Credit
 
-Standalone customer-facing Vite + React application.
+This repository is organised as a two-portal workspace.
 
-## Setup
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. Run `npm run dev`; build with `npm run build`.
+## Applications
 
-## Supabase configuration required
-- Enable Phone authentication.
-- Configure an SMS provider and test delivery to Ghanaian numbers.
-- Configure allowed redirect URLs for the local and production website.
-- Keep the publishable/anon key in the browser only. Never put a service-role key in this app.
-- The database must retain RLS. Balances and transactions are read-only customer views.
-- Staff/admin services must approve account-link and withdrawal requests using a trusted server-side workflow.
+- `apps/owner-portal/` — owner/staff workspace (static prototype).
+- `apps/customer-portal/` — customer-facing Vite + React application.
+
+Each application has its own entry point and should be deployed as a separate Vercel project with its respective **Root Directory** selected.
 
 ## Important
-This is a customer portal starter, not a live banking core. It does not post deposits, approve withdrawals, alter balances, or verify account ownership by itself. Those functions require secure integration to the institution's authoritative financial system and operational controls.
+
+The customer portal currently expects its own Supabase environment variables. Do not copy credentials from one Supabase project into the other without confirming which project and database schema are intended. The current customer portal is an integration prototype; its expected tables and workflows must be reconciled with the Trust Micro-Credit database before production use.
+
+Never commit real secrets or service-role keys. Keep sensitive writes behind trusted server-side functions and enforce role-based access and audit logging.
