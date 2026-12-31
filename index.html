@@ -156,7 +156,7 @@ body.authenticated .auth-screen{display:none}
 
 <script>
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings'};
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings')loadDeposits();}
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}}
 nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const db=window.supabase.createClient("https://ndtzjotvofucahlkavih.supabase.co","sb_publishable_pUaue5tYx7QSZbbRK6yUJQ_deTgr2_4");
 const $=id=>document.getElementById(id),canReview=()=>["owner","system_admin"].includes(window.trustStaff?.role);
