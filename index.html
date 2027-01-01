@@ -123,6 +123,7 @@ body.authenticated .auth-screen{display:none}
  .nav .submenu button{font-size:9px}
 }
 
+.auth-link{display:block;border:0;background:transparent;color:#b45309;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:12px auto 0;padding:6px}.auth-link:hover{text-decoration:underline}
 </style></head><body>
 <section class="auth-screen" id="authScreen">
   <div class="auth-shell">
@@ -136,6 +137,13 @@ body.authenticated .auth-screen{display:none}
       <div class="auth-field"><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required placeholder="Enter your username"></div>
       <div class="auth-field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg id="passwordEyeIcon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="auth-submit" id="loginButton" type="submit">Sign in</button>
+      <button type="button" id="showForgotPassword" class="auth-link">Forgot your password?</button>
+    </form>
+    <form id="forgotPasswordForm" hidden>
+      <p>Enter the email address registered to your staff account. We will send a secure password-reset link.</p>
+      <div class="auth-field"><label for="recoveryEmail">Registered email address</label><input id="recoveryEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <button class="auth-submit" id="recoveryButton" type="submit">Send reset link</button>
+      <button type="button" id="cancelRecovery" class="auth-link">Back to sign in</button>
     </form>
     <form id="passwordSetupForm" hidden>
       <p>Your staff invitation has been accepted. Create a password to secure your PAM Investment account.</p>
@@ -150,7 +158,7 @@ body.authenticated .auth-screen{display:none}
 </section>
 
 <aside class="side"><div class="brand"><div class="logo-mark" aria-label="PAM Investment logo"><img src="https://raw.githubusercontent.com/rhillaadams19-bit/Trust-Micro-Credit/main/IMG-20261231-WA0042.webp" alt="PAM Investment"></div><div class="brand-name">PAM Investment</div></div><div class="label">WORKSPACE</div><nav class="nav">
-<button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="register">＋ &nbsp; Register Customer</button><button data-page="customers">♙ &nbsp; Customers</button><div class="nav-group"><button type="button" id="enquiriesToggle" class="enquiries-toggle" aria-expanded="false"><span>⌕ &nbsp; Enquiries</span><span id="enquiriesArrow" aria-hidden="true">▾</span></button><div class="submenu" id="enquiriesMenu" hidden><button type="button" data-enquiry="balance">Account balance</button><button type="button" data-enquiry="updates">Account updates</button><button type="button" data-enquiry="details">Account details</button><button type="button" data-enquiry="statement">Statement (print)</button></div></div><button data-page="savings">◉ &nbsp; Savings Management</button><button data-page="expenses">↗ &nbsp; Business Expenses</button><button data-page="reports">▥ &nbsp; Reports</button><button data-page="activity">◷ &nbsp; Activity History</button><button data-page="settings">⚙ &nbsp; Settings</button></nav><div class="sidefoot"><b>Secure staff workspace</b><br>Authorised PAM Investment personnel only.</div></aside>
+<button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="register">＋ &nbsp; Register Customer</button><button data-page="customers">♙ &nbsp; Customers</button><div class="nav-group"><button type="button" id="enquiriesToggle" class="enquiries-toggle" aria-expanded="false"><span>⌕ &nbsp; Enquiries</span><span id="enquiriesArrow" aria-hidden="true">▾</span></button><div class="submenu" id="enquiriesMenu" hidden><button type="button" data-enquiry="balance">Account balance</button><button type="button" data-enquiry="updates">Account updates</button><button type="button" data-enquiry="details">Account details</button><button type="button" data-enquiry="statement">Statement (print)</button></div></div><button data-page="savings">◉ &nbsp; Savings Management</button><button data-page="expenses">↗ &nbsp; Business Expenses</button><button data-page="reports">▥ &nbsp; Reports</button><button data-page="activity">◷ &nbsp; Activity History</button><button data-page="settings">⚙ &nbsp; Settings</button><button data-page="technicalSupport">🛠 &nbsp; Technical Support</button></nav><div class="sidefoot"><b>Secure staff workspace</b><br>Authorised PAM Investment personnel only.</div></aside>
 <main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1></div></header>
 <section class="page active" id="dashboard"><div class="welcome"><h2>Welcome, Mr. Philemon Agodo Tetteh</h2></div>
 <div class="grid"><div class="card"><div class="muted">Total customers</div><div class="stat" id="statCustomers">—</div><div class="muted">Registered records</div></div><div class="card"><div class="muted">Active accounts</div><div class="stat" id="statAccounts">—</div><div class="muted">Account records</div></div><div class="card"><div class="muted">Pending approvals</div><div class="stat" id="statPending">—</div><div class="muted">Awaiting review</div></div><div class="card"><div class="muted">Approved registrations</div><div class="stat" id="statApproved">—</div><div class="muted">Approved customer records</div></div></div>
@@ -230,6 +238,24 @@ body.authenticated .auth-screen{display:none}
  <p class="hint" id="staffListMessage" role="status" aria-live="polite"></p>
 </div>
 </section>
+<section class="page" id="technicalSupport">
+ <div class="section"><h2>Technical Support & System Health</h2><button class="btn alt" id="runHealthCheck" type="button">Run system check</button></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+  <div class="card"><div class="muted">Website load</div><div class="stat" id="websiteLoadStatus">Not checked</div><div class="hint" id="websiteLoadDetail">Run a system check.</div></div>
+  <div class="card"><div class="muted">Supabase connection</div><div class="stat" id="databaseStatus">Not checked</div><div class="hint" id="databaseDetail">Database response time will appear here.</div></div>
+ </div>
+ <div class="card" style="margin-bottom:16px"><h3>Request technical assistance</h3><p class="hint">Report website errors, slow performance, access problems, or requested improvements. Do not include passwords, Ghana Card numbers, or customer identity documents.</p>
+  <form id="supportRequestForm"><div class="formgrid">
+   <div class="field"><label for="supportSubject">Issue or request *</label><input id="supportSubject" maxlength="140" required placeholder="e.g. Dashboard takes too long to load"></div>
+   <div class="field"><label for="supportPriority">Priority</label><select id="supportPriority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+   <div class="field full"><label for="supportDescription">Describe what happened or what you need *</label><textarea id="supportDescription" rows="4" maxlength="4000" required placeholder="Include the page, approximate time, and steps to reproduce the problem."></textarea></div>
+  </div><div class="actions" style="margin-top:13px"><button class="btn" id="supportSubmit" type="submit">Submit support request</button><button class="btn alt" id="refreshSupport" type="button">Refresh requests</button></div><p class="hint" id="supportMessage" role="status" aria-live="polite"></p></form>
+ </div>
+ <div class="card"><div class="section"><h3>Support request history</h3></div><p class="hint">You can view requests you submitted. The Owner and System Administrator can review and update all requests.</p>
+  <div class="table"><table><thead><tr><th>Date</th><th>Request</th><th>Priority</th><th>Status</th><th>Resolution / update</th></tr></thead><tbody id="supportRows"><tr><td colspan="5">Sign in to load support requests.</td></tr></tbody></table></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Developer maintenance access</h3><p class="hint">Technical development is handled through separately authorised GitHub, Netlify and Supabase access. The developer account is not an operational staff role and does not grant permission to approve financial transactions or view customer identity documents. A named developer account must be separately authorised before it is provisioned.</p></div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script>
@@ -300,6 +326,39 @@ body.authenticated .auth-screen{display:none}
       button.textContent = "Sign in";
     }
   });
+  const forgotPasswordForm = document.getElementById("forgotPasswordForm");
+  document.getElementById("showForgotPassword").addEventListener("click", () => {
+    form.hidden = true;
+    forgotPasswordForm.hidden = false;
+    document.getElementById("authTitle").textContent = "Recover your password";
+    showMessage("");
+  });
+  document.getElementById("cancelRecovery").addEventListener("click", () => {
+    forgotPasswordForm.hidden = true;
+    form.hidden = false;
+    document.getElementById("authTitle").textContent = "Sign in";
+    showMessage("");
+  });
+  forgotPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const recoveryButton = document.getElementById("recoveryButton");
+    const email = document.getElementById("recoveryEmail").value.trim();
+    recoveryButton.disabled = true;
+    recoveryButton.textContent = "Sending…";
+    showMessage("");
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) throw error;
+      showMessage("If this email belongs to an active account, a reset link will be sent. Check your inbox and spam folder.");
+    } catch (error) {
+      showMessage(error.message || "Password reset could not be requested. Please contact the owner.");
+    } finally {
+      recoveryButton.disabled = false;
+      recoveryButton.textContent = "Send reset link";
+    }
+  });
   const passwordSetupForm = document.getElementById("passwordSetupForm");
   passwordSetupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -337,7 +396,8 @@ body.authenticated .auth-screen{display:none}
       if (user && inviteFlow) {
         document.getElementById("loginForm").hidden = true;
         passwordSetupForm.hidden = false;
-        document.getElementById("authTitle").textContent = "Set your password";
+        document.getElementById("authTitle").textContent = hash.get("type") === "recovery" ? "Reset your password" : "Set your password";
+        document.getElementById("setupPasswordButton").textContent = hash.get("type") === "recovery" ? "Update password" : "Set password and continue";
       } else if (user) {
         await openOwnerWorkspace(user);
       }
@@ -350,8 +410,8 @@ body.authenticated .auth-screen{display:none}
 
 <script>
 const passwordInput=document.getElementById("loginPassword"),passwordToggle=document.getElementById("togglePassword");passwordToggle?.addEventListener("click",()=>{const show=passwordInput.type==="password";passwordInput.type=show?"text":"password";passwordToggle.setAttribute("aria-pressed",String(show));passwordToggle.setAttribute("aria-label",show?"Hide password":"Show password");passwordToggle.title=show?"Hide password":"Show password";passwordToggle.innerHTML=show?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004.1-.9"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';});
-const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings'};
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}if(id==='settings')loadStaff();}
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings',technicalSupport:'Technical Support'};
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=names[id]||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}if(id==='settings')loadStaff();if(id==='technicalSupport'){loadSupportRequests();runSystemHealthCheck();}}
 nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const db=window.supabase.createClient("https://ndtzjotvofucahlkavih.supabase.co","sb_publishable_pUaue5tYx7QSZbbRK6yUJQ_deTgr2_4");
 const $=id=>document.getElementById(id),canReview=()=>["owner","system_admin"].includes(window.trustStaff?.role);
@@ -693,4 +753,41 @@ async function reviewExpense(id,decision){const note=prompt(decision==='approved
 $('refreshExpenses')?.addEventListener('click',loadExpenses);$('refreshReports')?.addEventListener('click',loadDashboard);
 $('expenseForm')?.addEventListener('submit',async e=>{e.preventDefault();const btn=$('expenseSubmit'),msg=$('expenseMessage');btn.disabled=true;btn.textContent='Submitting…';msg.textContent='';try{const {data,error}=await db.functions.invoke('record-business-expense',{body:{category:$('expenseCategory').value,amount:Number($('expenseAmount').value),expense_date:$('expenseDate').value,receipt_reference:$('expenseReceiptReference').value.trim(),description:$('expenseDescription').value.trim()}});if(error)throw new Error(data?.error||error.message||'Expense could not be saved.');msg.textContent=data?.message||'Expense submitted for approval.';e.target.reset();$('expenseDate').value=new Date().toISOString().slice(0,10);await Promise.all([loadExpenses(),loadDashboard()]);}catch(err){msg.textContent=err.message||'Expense could not be saved.';}finally{btn.disabled=false;btn.textContent='Submit for approval';}});
 $('expenseDate').value=new Date().toISOString().slice(0,10);
+
+async function loadSupportRequests(){
+ const body=$('supportRows');if(!body)return;body.replaceChildren();
+ const {data,error}=await db.from('technical_support_requests').select('id,requested_by,subject,description,priority,status,resolution_note,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){const tr=document.createElement('tr'),cell=td(tr,'Could not load requests: '+error.message);cell.colSpan=5;body.append(tr);return;}
+ if(!data?.length){const tr=document.createElement('tr'),cell=td(tr,'No technical support requests yet.');cell.colSpan=5;body.append(tr);return;}
+ const manager=['owner','system_admin'].includes(window.trustStaff?.role);
+ for(const item of data){
+  const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());
+  const subject=td(tr,'');const strong=document.createElement('strong');strong.textContent=item.subject;const detail=document.createElement('div');detail.className='hint';detail.textContent=item.description;subject.append(strong,detail);
+  td(tr,item.priority);
+  const statusCell=td(tr,'');
+  if(manager){const select=document.createElement('select');select.setAttribute('aria-label','Update request status');for(const [v,label] of [['open','Open'],['in_progress','In progress'],['waiting_for_owner','Waiting for owner'],['resolved','Resolved'],['closed','Closed']]){const o=document.createElement('option');o.value=v;o.textContent=label;select.append(o);}select.value=item.status;select.addEventListener('change',async()=>{select.disabled=true;const {error:updateError}=await db.from('technical_support_requests').update({status:select.value}).eq('id',item.id);if(updateError){alert('Could not update request: '+updateError.message);select.value=item.status;}select.disabled=false;await loadSupportRequests();});statusCell.append(select);}else statusCell.textContent=item.status.replaceAll('_',' ');
+  const resolution=td(tr,item.resolution_note||'—');
+  if(manager){const input=document.createElement('input');input.type='text';input.maxLength=1000;input.placeholder='Add update (optional)';input.value=item.resolution_note||'';input.style.width='100%';input.style.marginTop='6px';const save=document.createElement('button');save.type='button';save.className='btn alt';save.textContent='Save note';save.style.marginTop='5px';save.addEventListener('click',async()=>{save.disabled=true;const {error:updateError}=await db.from('technical_support_requests').update({resolution_note:input.value.trim()||null}).eq('id',item.id);if(updateError)alert('Could not save note: '+updateError.message);save.disabled=false;await loadSupportRequests();});resolution.replaceChildren(input,save);}
+  body.append(tr);
+ }
+}
+async function runSystemHealthCheck(){
+ const site=$('websiteLoadStatus'),siteDetail=$('websiteLoadDetail'),dbStatus=$('databaseStatus'),dbDetail=$('databaseDetail');if(!site||!dbStatus)return;
+ site.textContent='Checking…';dbStatus.textContent='Checking…';
+ const navEntry=performance.getEntriesByType('navigation')[0];const loadMs=navEntry?Math.round(navEntry.loadEventEnd-navEntry.startTime):null;
+ site.textContent='Loaded';siteDetail.textContent=loadMs===null?'Page is active. Reload for load timing.':'Page load: '+Math.max(0,loadMs)+' ms (this device/session).';
+ const start=performance.now();const {error}=await db.from('profiles').select('id',{count:'exact',head:true}).limit(1);const latency=Math.round(performance.now()-start);
+ dbStatus.textContent=error?'Unavailable':'Connected';dbDetail.textContent=error?'Database check failed: '+error.message:'Database response: '+latency+' ms. Basic connectivity check only; not a full load test.';
+}
+$('supportRequestForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('supportSubmit'),msg=$('supportMessage');if(!window.trustStaff){msg.textContent='Please sign in again.';return;}
+ btn.disabled=true;btn.textContent='Submitting…';msg.textContent='';
+ const payload={requested_by:window.trustStaff.id,subject:$('supportSubject').value.trim(),description:$('supportDescription').value.trim(),priority:$('supportPriority').value};
+ const {error}=await db.from('technical_support_requests').insert(payload);
+ if(error)msg.textContent='Could not submit request: '+error.message;
+ else{msg.textContent='Support request submitted.';e.target.reset();await loadSupportRequests();}
+ btn.disabled=false;btn.textContent='Submit support request';
+});
+$('refreshSupport')?.addEventListener('click',loadSupportRequests);
+$('runHealthCheck')?.addEventListener('click',runSystemHealthCheck);
 </script></body></html>
