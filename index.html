@@ -273,11 +273,16 @@ body.authenticated .auth-screen{display:none}
       .select("username, full_name, role, is_active")
       .eq("id", user.id)
       .single();
-    if (error || !profile || !profile.is_active || !["owner","system_admin","officer"].includes(profile.role)) {
+    if (error || !profile || !profile.is_active || !["owner","system_admin","officer","developer"].includes(profile.role)) {
       await client.auth.signOut();
       throw new Error("This account is not an active authorised staff account. Contact the owner.");
     }
     window.trustStaff = { id: user.id, role: profile.role, name: profile.full_name || profile.username || profile.role };
+    if (profile.role === "developer") {
+      document.querySelectorAll(".nav > button, .nav > .nav-group").forEach((item) => {
+        item.hidden = item.dataset.page !== "technicalSupport" && item.querySelector('[data-page="technicalSupport"]') === null;
+      });
+    }
     document.body.classList.add("authenticated");
     const displayName = window.trustStaff.name;
     const userChip = document.querySelector(".top .user");
@@ -411,7 +416,7 @@ body.authenticated .auth-screen{display:none}
 <script>
 const passwordInput=document.getElementById("loginPassword"),passwordToggle=document.getElementById("togglePassword");passwordToggle?.addEventListener("click",()=>{const show=passwordInput.type==="password";passwordInput.type=show?"text":"password";passwordToggle.setAttribute("aria-pressed",String(show));passwordToggle.setAttribute("aria-label",show?"Hide password":"Show password");passwordToggle.title=show?"Hide password":"Show password";passwordToggle.innerHTML=show?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004.1-.9"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';});
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings',technicalSupport:'Technical Support'};
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=(id==='technicalSupport'&&window.trustStaff?.role==='developer'?'Developer Console':names[id])||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}if(id==='settings')loadStaff();if(id==='technicalSupport'){loadSupportRequests();runSystemHealthCheck();}}
+function go(id){if(window.trustStaff?.role==='developer'&&id!=='technicalSupport')id='technicalSupport';pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=(id==='technicalSupport'&&window.trustStaff?.role==='developer'?'Developer Console':names[id])||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}if(id==='settings')loadStaff();if(id==='technicalSupport'){loadSupportRequests();runSystemHealthCheck();}}
 nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const db=window.supabase.createClient("https://ndtzjotvofucahlkavih.supabase.co","sb_publishable_pUaue5tYx7QSZbbRK6yUJQ_deTgr2_4");
 const $=id=>document.getElementById(id),canReview=()=>["owner","system_admin"].includes(window.trustStaff?.role);
@@ -611,7 +616,7 @@ async function loadActivity(){
  for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());const profile=Array.isArray(item.profiles)?item.profiles[0]:item.profiles;td(tr,profile?.full_name||profile?.username||'Staff account');td(tr,item.action||'—');td(tr,item.entity_type||'—');td(tr,item.entity_id||'—');td(tr,item.reason||'—');body.append(tr);}
 }
 $('refreshActivity')?.addEventListener('click',loadActivity);
-document.addEventListener('trust:ready',()=>{loadDashboard();loadExpenses();loadWithdrawals();loadDeposits();loadActivity();});
+document.addEventListener('trust:ready',()=>{if(window.trustStaff?.role==='developer'){go('technicalSupport');loadSupportRequests();runSystemHealthCheck();return;}loadDashboard();loadExpenses();loadWithdrawals();loadDeposits();loadActivity();});
 (()=>{
  const f=$('customerForm');if(!f)return;const steps=[...f.querySelectorAll('.reg-step')],back=$('regBack'),next=$('regNext'),submit=$('regSubmit'),label=$('regStepLabel'),fill=$('regProgressFill'),error=$('regError'),preview=$('customerPreview');let current=0;const labels=['Personal details','Address details','Next-of-kin details','Preview'];
  function render(){steps.forEach((s,i)=>s.hidden=i!==current);label.textContent=current===3?'Final step · Review your details':'Step '+(current+1)+' of 3 · '+labels[current];fill.style.width=((current+1)/4*100)+'%';back.disabled=current===0;next.hidden=current===3;submit.hidden=current!==3;error.textContent='';}
