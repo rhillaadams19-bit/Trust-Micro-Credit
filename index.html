@@ -253,7 +253,7 @@ body.authenticated .auth-screen{display:none}
    <div class="field"><label for="supportSubject">Issue or request *</label><input id="supportSubject" maxlength="140" required placeholder="e.g. Dashboard takes too long to load"></div>
    <div class="field"><label for="supportPriority">Priority</label><select id="supportPriority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
    <div class="field full"><label for="supportDescription">Describe what happened or what you need *</label><textarea id="supportDescription" rows="4" maxlength="4000" required placeholder="Include the page, approximate time, and steps to reproduce the problem."></textarea></div>
-  </div><div class="actions" style="margin-top:13px"><button class="btn" id="supportSubmit" type="submit">Submit support request</button><button class="btn alt" id="refreshSupport" type="button">Refresh requests</button></div><p class="hint" id="supportMessage" role="status" aria-live="polite"></p></form>
+  </div><div class="actions" style="margin-top:13px"><button class="btn" id="supportSubmit" type="submit">Submit support request</button><button class="btn alt" id="refreshSupportForm" type="button">Refresh requests</button></div><p class="hint" id="supportMessage" role="status" aria-live="polite"></p></form>
  </div>
  <div class="grid support-stats" id="supportStats">
   <div class="card"><div class="muted">Total requests</div><div class="stat" id="supportTotal">—</div><div class="muted">All visible requests</div></div>
@@ -868,6 +868,6 @@ $('supportRequestForm')?.addEventListener('submit',async e=>{
  else{msg.textContent='Support request submitted.';e.target.reset();await loadSupportRequests();}
  btn.disabled=false;btn.textContent='Submit support request';
 });
-$('refreshSupport')?.addEventListener('click',loadSupportRequests);
+$('refreshSupport')?.addEventListener('click',loadSupportRequests);$('refreshSupportForm')?.addEventListener('click',loadSupportRequests);
 $('runHealthCheck')?.addEventListener('click',runSystemHealthCheck);
 </script></body></html>
