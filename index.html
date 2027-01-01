@@ -808,8 +808,9 @@ async function loadSupportRequests(){
    for(const [v,label] of [['accepted','Accepted'],['in_progress','In progress'],['waiting_for_owner','Waiting for owner'],['resolved','Resolved'],['closed','Closed']]){const option=document.createElement('option');option.value=v;option.textContent=label;next.append(option);}
    next.value=item.status;next.addEventListener('change',()=>updateSupportStatus(item,next.value));action.append(next);
   } else if(!manager){const owner=document.createElement('div');owner.textContent=item.assigned_to?('Assigned staff: '+(profileMap[item.assigned_to]||'Technical support team')):'Awaiting assignment';action.append(owner);}
-  const noteWrap=document.createElement('div');noteWrap.style.minWidth='180px';const note=document.createElement('input');note.type='text';note.maxLength=1000;note.placeholder='Response / resolution note';note.value=item.resolution_note||'';note.style.width='100%';note.style.marginTop='7px';noteWrap.append(note);
-  if(manager){const save=document.createElement('button');save.type='button';save.className='btn alt';save.textContent='Send update';save.style.marginTop='5px';save.addEventListener('click',()=>saveSupportNote(item,note.value));noteWrap.append(save);}
+  const noteWrap=document.createElement('div');noteWrap.style.minWidth='180px';
+  if(manager){const note=document.createElement('input');note.type='text';note.maxLength=1000;note.placeholder='Response / resolution note';note.value=item.resolution_note||'';note.style.width='100%';note.style.marginTop='7px';noteWrap.append(note);const save=document.createElement('button');save.type='button';save.className='btn alt';save.textContent='Send update';save.style.marginTop='5px';save.addEventListener('click',()=>saveSupportNote(item,note.value));noteWrap.append(save);}
+  else{const response=document.createElement('div');response.textContent=item.resolution_note||'No response from technical support yet.';response.style.whiteSpace='normal';response.style.maxWidth='240px';noteWrap.append(response);}
   action.append(noteWrap);body.append(tr);
  }
  if(msg)msg.textContent=items.length+' request'+(items.length===1?'':'s')+' loaded · refreshed '+new Date().toLocaleTimeString();
