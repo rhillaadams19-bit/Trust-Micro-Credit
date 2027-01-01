@@ -131,11 +131,17 @@ body.authenticated .auth-screen{display:none}
       <div class="auth-showcase-foot">PAM Investment · STAFF PORTAL</div>
     </div>
     <div class="auth-card">
-    <h1>Sign in</h1>
+    <h1 id="authTitle">Sign in</h1>
     <form id="loginForm">
       <div class="auth-field"><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required placeholder="Enter your username"></div>
       <div class="auth-field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg id="passwordEyeIcon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="auth-submit" id="loginButton" type="submit">Sign in</button>
+    </form>
+    <form id="passwordSetupForm" hidden>
+      <p>Your staff invitation has been accepted. Create a password to secure your PAM Investment account.</p>
+      <div class="auth-field"><label for="setupPassword">New password</label><input id="setupPassword" type="password" minlength="12" autocomplete="new-password" required placeholder="At least 12 characters"></div>
+      <div class="auth-field"><label for="setupPasswordConfirm">Confirm password</label><input id="setupPasswordConfirm" type="password" minlength="12" autocomplete="new-password" required placeholder="Enter the password again"></div>
+      <button class="auth-submit" id="setupPasswordButton" type="submit">Set password and continue</button>
     </form>
     <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
     <div class="auth-note">🔒 Authorised staff access only. Secure sign-in is managed by Supabase Authentication.</div>
@@ -294,10 +300,47 @@ body.authenticated .auth-screen{display:none}
       button.textContent = "Sign in";
     }
   });
+  const passwordSetupForm = document.getElementById("passwordSetupForm");
+  passwordSetupForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = document.getElementById("setupPassword").value;
+    const confirmation = document.getElementById("setupPasswordConfirm").value;
+    const setupButton = document.getElementById("setupPasswordButton");
+    if (password.length < 12) return showMessage("Use at least 12 characters for your password.");
+    if (password !== confirmation) return showMessage("The passwords do not match.");
+    setupButton.disabled = true;
+    setupButton.textContent = "Saving password…";
+    showMessage("");
+    try {
+      const { data, error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      if (!data?.user) throw new Error("Password could not be saved. Please reopen your invitation link.");
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+      passwordSetupForm.hidden = true;
+      document.getElementById("loginForm").hidden = false;
+      document.getElementById("authTitle").textContent = "Sign in";
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("loginPassword").value = "";
+      showMessage("Password created. You can now sign in with your username and password.");
+    } catch (error) {
+      showMessage(error.message || "Could not set your password. Please try again.");
+    } finally {
+      setupButton.disabled = false;
+      setupButton.textContent = "Set password and continue";
+    }
+  });
   (async () => {
     try {
       const { data: { user } } = await client.auth.getUser();
-      if (user) await openOwnerWorkspace(user);
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const inviteFlow = ["invite", "recovery"].includes(hash.get("type"));
+      if (user && inviteFlow) {
+        document.getElementById("loginForm").hidden = true;
+        passwordSetupForm.hidden = false;
+        document.getElementById("authTitle").textContent = "Set your password";
+      } else if (user) {
+        await openOwnerWorkspace(user);
+      }
     } catch (error) {
       showMessage(error.message || "Please sign in to continue.");
     }
