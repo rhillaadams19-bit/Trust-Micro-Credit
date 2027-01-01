@@ -124,7 +124,11 @@ body.authenticated .auth-screen{display:none}
 }
 
 .auth-link{display:block;border:0;background:transparent;color:#b45309;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:12px auto 0;padding:6px}.auth-link:hover{text-decoration:underline}
-</style></head><body>
+</style>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.top-tools{display:flex;align-items:center;gap:10px}.notification-wrap{position:relative}.notification-bell{position:relative;display:flex;align-items:center;gap:8px;border:1px solid #e3e7ee;background:#fff;color:#263247;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#e85d04;color:white;font-size:11px}.notification-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(390px,calc(100vw - 34px));max-height:470px;overflow:auto;background:#fff;border:1px solid #e4e8ef;border-radius:15px;box-shadow:0 18px 50px rgba(20,30,50,.18);z-index:100}.notification-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #edf0f4}.notification-list{padding:8px 12px}.notification-item{padding:12px 8px;border-bottom:1px solid #edf0f4}.notification-item.unread{background:#fff8f1;border-radius:9px}.notification-item strong{display:block;font-size:13px}.notification-item p{margin:5px 0;font-size:12px;color:#596579;line-height:1.5}.notification-item small{font-size:11px;color:#8490a1}.notification-item button{margin-top:7px;font-size:11px;padding:6px 9px}.support-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.support-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}.support-filters button{border:1px solid #e1e6ed;background:#fff;color:#4b5668;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}.support-filters button.active{background:#fff1e6;border-color:#f5a36b;color:#b94b00}.support-action{display:flex;gap:6px;flex-wrap:wrap}.support-action .btn{padding:7px 10px;font-size:11px}.support-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#f1f3f6;color:#475467;font-size:11px;font-weight:700;text-transform:capitalize}.support-status.accepted,.support-status.resolved{background:#e8f7ee;color:#167344}.support-status.rejected{background:#fff0ef;color:#b42318}.support-status.in_progress{background:#eaf2ff;color:#2457a6}.support-status.waiting_for_owner{background:#fff7e5;color:#946200}@media(max-width:760px){.support-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.notification-bell span:not(:first-child){display:none}}
+</style>
+<style>.support-console-tabs{display:flex;gap:8px;border-bottom:1px solid #e6eaf0;margin:0 0 18px;padding-bottom:10px}.support-console-tabs button{border:1px solid #e0e5ec;background:#fff;color:#4b5668;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}.support-console-tabs button.active{background:#fff1e6;border-color:#f5a36b;color:#b94b00}.health-result{font-weight:700}.health-result.healthy{color:#167344}.health-result.slow{color:#946200}.health-result.attention{color:#b42318}</style></head><body>
 <section class="auth-screen" id="authScreen">
   <div class="auth-shell">
     <div class="auth-showcase">
@@ -159,7 +163,7 @@ body.authenticated .auth-screen{display:none}
 
 <aside class="side"><div class="brand"><div class="logo-mark" aria-label="PAM Investment logo"><img src="https://raw.githubusercontent.com/rhillaadams19-bit/Trust-Micro-Credit/main/IMG-20261231-WA0042.webp" alt="PAM Investment"></div><div class="brand-name">PAM Investment</div></div><div class="label">WORKSPACE</div><nav class="nav">
 <button class="active" data-page="dashboard">⌂ &nbsp; Dashboard</button><button data-page="register">＋ &nbsp; Register Customer</button><button data-page="customers">♙ &nbsp; Customers</button><div class="nav-group"><button type="button" id="enquiriesToggle" class="enquiries-toggle" aria-expanded="false"><span>⌕ &nbsp; Enquiries</span><span id="enquiriesArrow" aria-hidden="true">▾</span></button><div class="submenu" id="enquiriesMenu" hidden><button type="button" data-enquiry="balance">Account balance</button><button type="button" data-enquiry="updates">Account updates</button><button type="button" data-enquiry="details">Account details</button><button type="button" data-enquiry="statement">Statement (print)</button></div></div><button data-page="savings">◉ &nbsp; Savings Management</button><button data-page="expenses">↗ &nbsp; Business Expenses</button><button data-page="reports">▥ &nbsp; Reports</button><button data-page="activity">◷ &nbsp; Activity History</button><button data-page="settings">⚙ &nbsp; Settings</button><button data-page="technicalSupport">🛠 &nbsp; Technical Support</button></nav><div class="sidefoot"><b>Secure staff workspace</b><br>Authorised PAM Investment personnel only.</div></aside>
-<main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1></div></header>
+<main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1></div><div class="top-tools"><div class="notification-wrap"><button type="button" id="notificationBell" class="notification-bell" aria-label="Open notifications" aria-expanded="false"><span aria-hidden="true">♢</span><span>Notifications</span><b id="notificationCount" class="notification-count" hidden>0</b></button><div id="notificationPanel" class="notification-panel" hidden><div class="notification-panel-head"><strong>Notification centre</strong><button type="button" id="refreshNotifications" class="btn alt">Refresh</button></div><div id="notificationList" class="notification-list"><p class="hint">Loading notifications…</p></div></div></div></div></header>
 <section class="page active" id="dashboard"><div class="welcome"><h2>Welcome, Mr. Philemon Agodo Tetteh</h2></div>
 <div class="grid"><div class="card"><div class="muted">Total customers</div><div class="stat" id="statCustomers">—</div><div class="muted">Registered records</div></div><div class="card"><div class="muted">Active accounts</div><div class="stat" id="statAccounts">—</div><div class="muted">Account records</div></div><div class="card"><div class="muted">Pending approvals</div><div class="stat" id="statPending">—</div><div class="muted">Awaiting review</div></div><div class="card"><div class="muted">Approved registrations</div><div class="stat" id="statApproved">—</div><div class="muted">Approved customer records</div></div></div>
 <div class="grid"><div class="card"><div class="muted">Savings collected · this week</div><div class="stat" id="dashWeekSavings">GH₵ 0.00</div><div class="muted">Verified deposits only</div></div><div class="card"><div class="muted">Savings collected · month</div><div class="stat" id="dashMonthSavings">GH₵ 0.00</div><div class="muted">Verified deposits only</div></div><div class="card"><div class="muted">Approved expenses · month</div><div class="stat" id="dashMonthExpenses">GH₵ 0.00</div><div class="muted">Approved business expenses</div></div><div class="card"><div class="muted">Pending expenses</div><div class="stat" id="dashPendingExpenses">0</div><div class="muted">Awaiting owner/admin review</div></div></div>
@@ -239,22 +243,25 @@ body.authenticated .auth-screen{display:none}
 </div>
 </section>
 <section class="page" id="technicalSupport">
- <div class="section"><h2>Technical Support & System Health</h2><button class="btn alt" id="runHealthCheck" type="button">Run system check</button></div>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-  <div class="card"><div class="muted">Website load</div><div class="stat" id="websiteLoadStatus">Not checked</div><div class="hint" id="websiteLoadDetail">Run a system check.</div></div>
-  <div class="card"><div class="muted">Supabase connection</div><div class="stat" id="databaseStatus">Not checked</div><div class="hint" id="databaseDetail">Database response time will appear here.</div></div>
+ <div class="section"><h2>Technical Support Console</h2></div>
+ <div class="support-console-tabs" role="tablist" aria-label="Technical support console"><button type="button" class="active" data-console-tab="support" role="tab" aria-selected="true">Support Desk</button><button type="button" data-console-tab="health" role="tab" aria-selected="false">System Health</button></div>
+ <div id="supportTabPanel" data-console-panel="support">
+  <div class="card" style="margin-bottom:16px"><h3>Request technical assistance</h3><p class="hint">Report website errors, slow performance, access problems, or requested improvements. Do not include passwords, Ghana Card numbers, or customer identity documents.</p>
+   <form id="supportRequestForm"><div class="formgrid"><div class="field"><label for="supportSubject">Issue or request *</label><input id="supportSubject" maxlength="140" required placeholder="e.g. Dashboard takes too long to load"></div><div class="field"><label for="supportPriority">Priority</label><select id="supportPriority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div><div class="field full"><label for="supportDescription">Describe what happened or what you need *</label><textarea id="supportDescription" rows="4" maxlength="4000" required placeholder="Include the page, approximate time, and steps to reproduce the problem."></textarea></div></div><div class="actions" style="margin-top:13px"><button class="btn" id="supportSubmit" type="submit">Submit support request</button><button class="btn alt" id="refreshSupportForm" type="button">Refresh requests</button></div><p class="hint" id="supportMessage" role="status" aria-live="polite"></p></form>
+  </div>
+  <div class="grid support-stats" id="supportStats"><div class="card"><div class="muted">Total requests</div><div class="stat" id="supportTotal">—</div><div class="muted">All visible requests</div></div><div class="card"><div class="muted">Awaiting action</div><div class="stat" id="supportOpen">—</div><div class="muted">New or accepted</div></div><div class="card"><div class="muted">In progress</div><div class="stat" id="supportInProgress">—</div><div class="muted">Being handled</div></div><div class="card"><div class="muted">Resolved / rejected</div><div class="stat" id="supportCompleted">—</div><div class="muted">Closed decisions</div></div></div>
+  <div class="card"><div class="section"><div><h3 id="supportListTitle">Support request inbox</h3><p class="hint" id="supportListDescription">Review incoming requests, accept or reject them, assign accepted work, and keep the requester informed.</p></div><button class="btn alt" id="refreshSupport" type="button">↻ Refresh requests</button></div>
+   <div class="support-filters" id="supportFilters"><button type="button" class="active" data-support-filter="all">All requests</button><button type="button" data-support-filter="open">New</button><button type="button" data-support-filter="accepted">Accepted</button><button type="button" data-support-filter="in_progress">In progress</button><button type="button" data-support-filter="resolved">Resolved</button><button type="button" data-support-filter="rejected">Rejected</button></div>
+   <div class="table"><table><thead><tr><th>Received</th><th>Submitted by</th><th>Request details</th><th>Priority</th><th>Status</th><th>Action / response</th></tr></thead><tbody id="supportRows"><tr><td colspan="6">Sign in to load support requests.</td></tr></tbody></table></div><p class="hint" id="supportInboxMessage" role="status" aria-live="polite"></p>
+  </div>
  </div>
- <div class="card" style="margin-bottom:16px"><h3>Request technical assistance</h3><p class="hint">Report website errors, slow performance, access problems, or requested improvements. Do not include passwords, Ghana Card numbers, or customer identity documents.</p>
-  <form id="supportRequestForm"><div class="formgrid">
-   <div class="field"><label for="supportSubject">Issue or request *</label><input id="supportSubject" maxlength="140" required placeholder="e.g. Dashboard takes too long to load"></div>
-   <div class="field"><label for="supportPriority">Priority</label><select id="supportPriority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
-   <div class="field full"><label for="supportDescription">Describe what happened or what you need *</label><textarea id="supportDescription" rows="4" maxlength="4000" required placeholder="Include the page, approximate time, and steps to reproduce the problem."></textarea></div>
-  </div><div class="actions" style="margin-top:13px"><button class="btn" id="supportSubmit" type="submit">Submit support request</button><button class="btn alt" id="refreshSupport" type="button">Refresh requests</button></div><p class="hint" id="supportMessage" role="status" aria-live="polite"></p></form>
+ <div id="healthTabPanel" data-console-panel="health" hidden>
+  <div class="section"><div><h3>System health diagnostics</h3><p class="hint">Checks service availability and response speed without opening customer records or financial information.</p></div><button class="btn" id="runHealthCheck" type="button">↻ Run system check</button></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div class="card"><div class="muted">Overall system status</div><div class="stat" id="overallHealthStatus">Not checked</div><div class="hint" id="overallHealthDetail">Run diagnostics to assess system health.</div></div><div class="card"><div class="muted">Website load</div><div class="stat" id="websiteLoadStatus">Not checked</div><div class="hint" id="websiteLoadDetail">Page load timing will appear here.</div></div><div class="card"><div class="muted">Database connection</div><div class="stat" id="databaseStatus">Not checked</div><div class="hint" id="databaseDetail">Database response time will appear here.</div></div></div>
+  <div class="card"><h3>Service diagnostics</h3><div class="table"><table><thead><tr><th>Service check</th><th>Result</th><th>Response time</th><th>Details</th></tr></thead><tbody id="healthCheckRows"><tr><td colspan="4">No checks have been run yet.</td></tr></tbody></table></div><p class="hint" id="healthCheckedAt">Checks are read-only and use limited status queries.</p></div>
+  <div class="card" style="margin-top:16px"><h3>Performance guidance</h3><p class="hint">Healthy: under 500 ms. Slow: 500–1,500 ms. Needs attention: over 1,500 ms or a failed service check. These indicators are not a full load or security test.</p></div>
  </div>
- <div class="card"><div class="section"><h3>Support request history</h3></div><p class="hint">You can view requests you submitted. The Owner and System Administrator can review requests; the authorised Developer can diagnose and update technical requests.</p>
-  <div class="table"><table><thead><tr><th>Date</th><th>Request</th><th>Priority</th><th>Status</th><th>Resolution / update</th></tr></thead><tbody id="supportRows"><tr><td colspan="5">Sign in to load support requests.</td></tr></tbody></table></div>
- </div>
- <div class="card" style="margin-top:16px"><h3>Developer maintenance access</h3><p class="hint">The Developer role is separate from operational staff. It is limited to technical support requests and approved diagnostics; it does not grant authority to approve financial transactions or view customer identity documents. Hosting, source-code and database platform access must also be separately authorised.</p></div>
+ <div class="card" style="margin-top:16px"><h3>Developer maintenance access</h3><p class="hint">The Developer role is limited to technical support and approved diagnostics. It does not grant access to customer identity documents or financial approvals.</p></div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
@@ -415,7 +422,7 @@ body.authenticated .auth-screen{display:none}
 
 <script>
 const passwordInput=document.getElementById("loginPassword"),passwordToggle=document.getElementById("togglePassword");passwordToggle?.addEventListener("click",()=>{const show=passwordInput.type==="password";passwordInput.type=show?"text":"password";passwordToggle.setAttribute("aria-pressed",String(show));passwordToggle.setAttribute("aria-label",show?"Hide password":"Show password");passwordToggle.title=show?"Hide password":"Show password";passwordToggle.innerHTML=show?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004.1-.9"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';});
-const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings',technicalSupport:'Technical Support'};
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav [data-page]')],names={dashboard:'Dashboard',register:'Register Customer',customers:'Customers',savings:'Savings Management',expenses:'Business Expenses',reports:'Reports',activity:'Activity History',settings:'Settings',technicalSupport:'Technical Support'};
 function go(id){if(window.trustStaff?.role==='developer'&&id!=='technicalSupport')id='technicalSupport';pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('heading').textContent=(id==='technicalSupport'&&window.trustStaff?.role==='developer'?'Developer Console':names[id])||'Dashboard';if(id==='customers')loadCustomers();if(id==='savings'){loadDeposits();loadWithdrawals();}if(id==='settings')loadStaff();if(id==='technicalSupport'){loadSupportRequests();runSystemHealthCheck();}}
 nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const db=window.supabase.createClient("https://ndtzjotvofucahlkavih.supabase.co","sb_publishable_pUaue5tYx7QSZbbRK6yUJQ_deTgr2_4");
@@ -616,7 +623,7 @@ async function loadActivity(){
  for(const item of data){const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());const profile=Array.isArray(item.profiles)?item.profiles[0]:item.profiles;td(tr,profile?.full_name||profile?.username||'Staff account');td(tr,item.action||'—');td(tr,item.entity_type||'—');td(tr,item.entity_id||'—');td(tr,item.reason||'—');body.append(tr);}
 }
 $('refreshActivity')?.addEventListener('click',loadActivity);
-document.addEventListener('trust:ready',()=>{if(window.trustStaff?.role==='developer'){go('technicalSupport');loadSupportRequests();runSystemHealthCheck();return;}loadDashboard();loadExpenses();loadWithdrawals();loadDeposits();loadActivity();});
+document.addEventListener('trust:ready',()=>{loadSupportRequests();if(window.trustStaff?.role==='developer'){go('technicalSupport');runSystemHealthCheck();return;}loadDashboard();loadExpenses();loadWithdrawals();loadDeposits();loadActivity();});
 (()=>{
  const f=$('customerForm');if(!f)return;const steps=[...f.querySelectorAll('.reg-step')],back=$('regBack'),next=$('regNext'),submit=$('regSubmit'),label=$('regStepLabel'),fill=$('regProgressFill'),error=$('regError'),preview=$('customerPreview');let current=0;const labels=['Personal details','Address details','Next-of-kin details','Preview'];
  function render(){steps.forEach((s,i)=>s.hidden=i!==current);label.textContent=current===3?'Final step · Review your details':'Step '+(current+1)+' of 3 · '+labels[current];fill.style.width=((current+1)/4*100)+'%';back.disabled=current===0;next.hidden=current===3;submit.hidden=current!==3;error.textContent='';}
@@ -759,30 +766,99 @@ $('refreshExpenses')?.addEventListener('click',loadExpenses);$('refreshReports')
 $('expenseForm')?.addEventListener('submit',async e=>{e.preventDefault();const btn=$('expenseSubmit'),msg=$('expenseMessage');btn.disabled=true;btn.textContent='Submitting…';msg.textContent='';try{const {data,error}=await db.functions.invoke('record-business-expense',{body:{category:$('expenseCategory').value,amount:Number($('expenseAmount').value),expense_date:$('expenseDate').value,receipt_reference:$('expenseReceiptReference').value.trim(),description:$('expenseDescription').value.trim()}});if(error)throw new Error(data?.error||error.message||'Expense could not be saved.');msg.textContent=data?.message||'Expense submitted for approval.';e.target.reset();$('expenseDate').value=new Date().toISOString().slice(0,10);await Promise.all([loadExpenses(),loadDashboard()]);}catch(err){msg.textContent=err.message||'Expense could not be saved.';}finally{btn.disabled=false;btn.textContent='Submit for approval';}});
 $('expenseDate').value=new Date().toISOString().slice(0,10);
 
+let supportFilter='all';
+
+async function loadNotifications(){
+ const list=$('notificationList'),count=$('notificationCount');if(!list||!window.trustStaff)return;
+ const {data,error}=await db.from('notifications').select('id,title,message,notification_type,read_at,created_at').eq('recipient_id',window.trustStaff.id).order('created_at',{ascending:false}).limit(30);
+ if(error){list.textContent='Notifications could not be loaded: '+error.message;return;}
+ const rows=data||[],unread=rows.filter(n=>!n.read_at).length;count.textContent=unread>99?'99+':String(unread);count.hidden=unread===0;
+ list.replaceChildren();
+ if(!rows.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='You have no notifications yet.';list.append(empty);return;}
+ for(const n of rows){const item=document.createElement('div');item.className='notification-item'+(!n.read_at?' unread':'');const title=document.createElement('strong');title.textContent=n.title;const message=document.createElement('p');message.textContent=n.message;const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString();item.append(title,message,date);if(!n.read_at){const read=document.createElement('button');read.type='button';read.className='btn alt';read.textContent='Mark as read';read.addEventListener('click',async()=>{read.disabled=true;const {error:updateError}=await db.from('notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('recipient_id',window.trustStaff.id);if(updateError){alert('Could not mark notification as read: '+updateError.message);read.disabled=false;}else loadNotifications();});item.append(read);}list.append(item);}
+}
+$('notificationBell')?.addEventListener('click',()=>{const panel=$('notificationPanel'),open=panel.hidden;panel.hidden=!open;$('notificationBell').setAttribute('aria-expanded',String(open));if(open)loadNotifications();});
+$('refreshNotifications')?.addEventListener('click',loadNotifications);
+document.addEventListener('trust:ready',()=>{loadNotifications();});
+
 async function loadSupportRequests(){
  const body=$('supportRows');if(!body)return;body.replaceChildren();
- const {data,error}=await db.from('technical_support_requests').select('id,requested_by,subject,description,priority,status,resolution_note,created_at').order('created_at',{ascending:false}).limit(100);
- if(error){const tr=document.createElement('tr'),cell=td(tr,'Could not load requests: '+error.message);cell.colSpan=5;body.append(tr);return;}
- if(!data?.length){const tr=document.createElement('tr'),cell=td(tr,'No technical support requests yet.');cell.colSpan=5;body.append(tr);return;}
- const manager=['owner','system_admin','developer'].includes(window.trustStaff?.role);
- for(const item of data){
+ const msg=$('supportInboxMessage');if(msg)msg.textContent='Loading support requests…';
+ const {data,error}=await db.from('technical_support_requests').select('id,requested_by,subject,description,priority,status,resolution_note,assigned_to,created_at,updated_at').order('created_at',{ascending:false}).limit(200);
+ if(error){const tr=document.createElement('tr'),cell=td(tr,'Could not load requests: '+error.message);cell.colSpan=6;body.append(tr);if(msg)msg.textContent='Inbox could not be refreshed.';return;}
+ const items=data||[],manager=['owner','system_admin','developer'].includes(window.trustStaff?.role);$('supportListTitle').textContent=manager?'Support request inbox':'My support requests';$('supportListDescription').textContent=manager?'Review incoming requests, accept or reject them, assign accepted work, and keep the requester informed.':'Track your submitted requests, see who is handling them, and follow the latest decision or resolution.';
+ const counts={total:items.length,open:items.filter(x=>['open','accepted'].includes(x.status)).length,progress:items.filter(x=>x.status==='in_progress').length,completed:items.filter(x=>['resolved','rejected','closed'].includes(x.status)).length};
+ $('supportTotal').textContent=counts.total;$('supportOpen').textContent=counts.open;$('supportInProgress').textContent=counts.progress;$('supportCompleted').textContent=counts.completed;
+ const ids=[...new Set([...items.map(x=>x.requested_by),...items.map(x=>x.assigned_to)].filter(Boolean))];let profileMap={};
+ if(ids.length){const {data:profiles}=await db.from('profiles').select('id,full_name,username').in('id',ids);for(const p of profiles||[])profileMap[p.id]=p.full_name||p.username||'Staff member';}
+ const visible=items.filter(x=>supportFilter==='all'||x.status===supportFilter);
+ if(!visible.length){const tr=document.createElement('tr'),cell=td(tr,items.length?'No requests in this filter.':'No technical support requests have been submitted yet.');cell.colSpan=6;body.append(tr);if(msg)msg.textContent=items.length?'Filter applied.':'Your support inbox is ready for new requests.';return;}
+ for(const item of visible){
   const tr=document.createElement('tr');td(tr,new Date(item.created_at).toLocaleString());
-  const subject=td(tr,'');const strong=document.createElement('strong');strong.textContent=item.subject;const detail=document.createElement('div');detail.className='hint';detail.textContent=item.description;subject.append(strong,detail);
-  td(tr,item.priority);
-  const statusCell=td(tr,'');
-  if(manager){const select=document.createElement('select');select.setAttribute('aria-label','Update request status');for(const [v,label] of [['open','Open'],['in_progress','In progress'],['waiting_for_owner','Waiting for owner'],['resolved','Resolved'],['closed','Closed']]){const o=document.createElement('option');o.value=v;o.textContent=label;select.append(o);}select.value=item.status;select.addEventListener('change',async()=>{select.disabled=true;const {error:updateError}=await db.from('technical_support_requests').update({status:select.value}).eq('id',item.id);if(updateError){alert('Could not update request: '+updateError.message);select.value=item.status;}select.disabled=false;await loadSupportRequests();});statusCell.append(select);}else statusCell.textContent=item.status.replaceAll('_',' ');
-  const resolution=td(tr,item.resolution_note||'—');
-  if(manager){const input=document.createElement('input');input.type='text';input.maxLength=1000;input.placeholder='Add update (optional)';input.value=item.resolution_note||'';input.style.width='100%';input.style.marginTop='6px';const save=document.createElement('button');save.type='button';save.className='btn alt';save.textContent='Save note';save.style.marginTop='5px';save.addEventListener('click',async()=>{save.disabled=true;const {error:updateError}=await db.from('technical_support_requests').update({resolution_note:input.value.trim()||null}).eq('id',item.id);if(updateError)alert('Could not save note: '+updateError.message);save.disabled=false;await loadSupportRequests();});resolution.replaceChildren(input,save);}
-  body.append(tr);
+  td(tr,profileMap[item.requested_by]||('Staff · '+String(item.requested_by||'').slice(0,8)));
+  const detailCell=td(tr,'');const title=document.createElement('strong');title.textContent=item.subject;const desc=document.createElement('div');desc.className='hint';desc.textContent=item.description;desc.style.maxWidth='360px';desc.style.whiteSpace='normal';const idLine=document.createElement('small');idLine.textContent='Ticket #'+item.id.slice(0,8);idLine.style.color='#8792a2';detailCell.append(title,desc,idLine);
+  const priority=td(tr,'');const p=document.createElement('span');p.className='support-status'+(item.priority==='urgent'||item.priority==='high'?' rejected':'');p.textContent=item.priority;priority.append(p);
+  const statusCell=td(tr,'');const status=document.createElement('span');status.className='support-status '+item.status;status.textContent=item.status.replaceAll('_',' ');statusCell.append(status);
+  const action=td(tr,'');action.className='support-action';
+  if(manager&&['open'].includes(item.status)){
+   const accept=document.createElement('button');accept.type='button';accept.className='btn';accept.textContent='Accept';accept.addEventListener('click',()=>decideSupportRequest(item,'accepted'));action.append(accept);
+   const reject=document.createElement('button');reject.type='button';reject.className='btn alt';reject.textContent='Reject';reject.addEventListener('click',()=>decideSupportRequest(item,'rejected'));action.append(reject);
+  } else if(manager&&!['resolved','rejected','closed'].includes(item.status)){
+   const next=document.createElement('select');next.setAttribute('aria-label','Update support ticket status');
+   for(const [v,label] of [['accepted','Accepted'],['in_progress','In progress'],['waiting_for_owner','Waiting for owner'],['resolved','Resolved'],['closed','Closed']]){const option=document.createElement('option');option.value=v;option.textContent=label;next.append(option);}
+   next.value=item.status;next.addEventListener('change',()=>updateSupportStatus(item,next.value));action.append(next);
+  } else if(!manager){const owner=document.createElement('div');owner.textContent=item.assigned_to?('Assigned staff: '+(profileMap[item.assigned_to]||'Technical support team')):'Awaiting assignment';action.append(owner);}
+  const noteWrap=document.createElement('div');noteWrap.style.minWidth='180px';
+  if(manager){const note=document.createElement('input');note.type='text';note.maxLength=1000;note.placeholder='Response / resolution note';note.value=item.resolution_note||'';note.style.width='100%';note.style.marginTop='7px';noteWrap.append(note);const save=document.createElement('button');save.type='button';save.className='btn alt';save.textContent='Send update';save.style.marginTop='5px';save.addEventListener('click',()=>saveSupportNote(item,note.value));noteWrap.append(save);}
+  else{const response=document.createElement('div');response.textContent=item.resolution_note||'No response from technical support yet.';response.style.whiteSpace='normal';response.style.maxWidth='240px';noteWrap.append(response);}
+  action.append(noteWrap);body.append(tr);
  }
+ if(msg)msg.textContent=items.length+' request'+(items.length===1?'':'s')+' loaded · refreshed '+new Date().toLocaleTimeString();
 }
-async function runSystemHealthCheck(){
- const site=$('websiteLoadStatus'),siteDetail=$('websiteLoadDetail'),dbStatus=$('databaseStatus'),dbDetail=$('databaseDetail');if(!site||!dbStatus)return;
- site.textContent='Checking…';dbStatus.textContent='Checking…';
- const navEntry=performance.getEntriesByType('navigation')[0];const loadMs=navEntry?Math.round(navEntry.loadEventEnd-navEntry.startTime):null;
- site.textContent='Loaded';siteDetail.textContent=loadMs===null?'Page is active. Reload for load timing.':'Page load: '+Math.max(0,loadMs)+' ms (this device/session).';
- const start=performance.now();const {error}=await db.from('profiles').select('id',{count:'exact',head:true}).limit(1);const latency=Math.round(performance.now()-start);
- dbStatus.textContent=error?'Unavailable':'Connected';dbDetail.textContent=error?'Database check failed: '+error.message:'Database response: '+latency+' ms. Basic connectivity check only; not a full load test.';
+async function notifySupportRequester(item,status,note){
+ const labels={accepted:'accepted',rejected:'rejected',in_progress:'moved into progress',waiting_for_owner:'sent to the owner for review',resolved:'marked as resolved',closed:'closed'};
+ const title='Technical support request '+(labels[status]||'updated');
+ const message='Your request "'+item.subject+'" has been '+(labels[status]||'updated')+'.'+(note?' Update: '+note:'');
+ const {error}=await db.from('notifications').insert({recipient_id:item.requested_by,title,message,notification_type:status==='rejected'?'warning':status==='resolved'?'success':'info'});
+ if(error)throw error;
+ await loadNotifications();
+}
+async function decideSupportRequest(item,decision){
+ let note=decision==='rejected'?prompt('Please enter a reason for rejecting this request (at least 5 characters):'):'Your request has been accepted and assigned for technical review.';
+ if(decision==='rejected'&&(!note||note.trim().length<5))return;
+ const patch={status:decision,resolution_note:note.trim(),assigned_to:decision==='accepted'?window.trustStaff.id:null,updated_at:new Date().toISOString()};
+ const {error}=await db.from('technical_support_requests').update(patch).eq('id',item.id);
+ if(error){alert('Could not update this request: '+error.message);return;}
+ try{await notifySupportRequester(item,decision,note.trim());}catch(err){alert('Request status was saved, but its notification could not be sent: '+err.message);}
+ await loadSupportRequests();
+}
+async function updateSupportStatus(item,status){
+ const note=status==='resolved'?'Your technical support request has been marked as resolved.':null;
+ const {error}=await db.from('technical_support_requests').update({status,updated_at:new Date().toISOString(),...(status==='resolved'?{resolution_note:note}:{})}).eq('id',item.id);
+ if(error){alert('Could not update request: '+error.message);await loadSupportRequests();return;}
+ try{await notifySupportRequester(item,status,note);}catch(err){alert('Status updated, but notification could not be sent: '+err.message);}
+ await loadSupportRequests();
+}
+async function saveSupportNote(item,value){
+ const note=value.trim();if(note.length<3){alert('Please enter a short update before sending.');return;}
+ const {error}=await db.from('technical_support_requests').update({resolution_note:note,updated_at:new Date().toISOString()}).eq('id',item.id);
+ if(error){alert('Could not save update: '+error.message);return;}
+ try{await notifySupportRequester(item,item.status,note);}catch(err){alert('Update saved, but notification could not be sent: '+err.message);}
+ await loadSupportRequests();
+}
+$('supportFilters')?.addEventListener('click',e=>{const button=e.target.closest('[data-support-filter]');if(!button)return;supportFilter=button.dataset.supportFilter;$('supportFilters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));loadSupportRequests();});
+$('technicalSupport')?.querySelector('.support-console-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-console-tab]');if(!b)return;const tab=b.dataset.consoleTab;$('technicalSupport').querySelectorAll('[data-console-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});$('technicalSupport').querySelectorAll('[data-console-panel]').forEach(x=>x.hidden=x.dataset.consolePanel!==tab);if(tab==='health')runSystemHealthCheck();});async function runSystemHealthCheck(){
+ const site=$('websiteLoadStatus'),siteDetail=$('websiteLoadDetail'),dbStatus=$('databaseStatus'),dbDetail=$('databaseDetail'),rows=$('healthCheckRows');if(!site||!dbStatus||!rows)return;
+ $('overallHealthStatus').textContent='Checking…';site.textContent='Checking…';dbStatus.textContent='Checking…';rows.replaceChildren();
+ const results=[];const nav=performance.getEntriesByType('navigation')[0];const loadMs=nav&&nav.loadEventEnd?Math.round(nav.loadEventEnd-nav.startTime):null;
+ results.push({name:'Website page load',ms:loadMs,ok:loadMs!==null,detail:loadMs===null?'Browser timing unavailable':'Current device/session page load'});
+ const checks=[{name:'Database / staff directory',run:()=>db.from('profiles').select('id',{count:'exact',head:true}).limit(1)},{name:'Technical support service',run:()=>db.from('technical_support_requests').select('id',{count:'exact',head:true}).limit(1)},{name:'Notification service',run:()=>db.from('notifications').select('id',{count:'exact',head:true}).eq('recipient_id',window.trustStaff.id).limit(1)}];
+ for(const c of checks){const t=performance.now();try{const r=await c.run(),ms=Math.round(performance.now()-t);results.push({name:c.name,ms,ok:!r.error,detail:r.error?r.error.message:'Service responded successfully'});}catch(e){results.push({name:c.name,ms:Math.round(performance.now()-t),ok:false,detail:e.message||'Request failed'});}}
+ const d=results.find(x=>x.name==='Database / staff directory');dbStatus.textContent=!d.ok?'Unavailable':d.ms<500?'Connected':'Slow';dbStatus.className='stat health-result '+(!d.ok?'attention':d.ms<500?'healthy':'slow');dbDetail.textContent=d.ok?'Database response: '+d.ms+' ms':'Database check failed: '+d.detail;
+ site.textContent=loadMs===null?'Available':loadMs<500?'Fast':loadMs<1500?'Slow':'Needs attention';site.className='stat health-result '+(loadMs===null||loadMs<500?'healthy':loadMs<1500?'slow':'attention');siteDetail.textContent=loadMs===null?'Page active; timing unavailable.':'Page load: '+loadMs+' ms on this device.';
+ const failed=results.filter(x=>!x.ok),slow=results.filter(x=>x.ok&&x.ms!==null&&x.ms>=500),overall=failed.length?'Needs attention':slow.length?'Slow':'Healthy';$('overallHealthStatus').textContent=overall;$('overallHealthStatus').className='stat health-result '+(failed.length?'attention':slow.length?'slow':'healthy');$('overallHealthDetail').textContent=failed.length?failed.length+' check(s) failed.':slow.length?slow.length+' check(s) are slow.':'All available checks responded within the healthy range.';
+ for(const x of results){const tr=document.createElement('tr');td(tr,x.name);const c=td(tr,'');const b=document.createElement('span');b.className='health-result '+(!x.ok?'attention':x.ms!==null&&x.ms>=500?'slow':'healthy');b.textContent=!x.ok?'Failed':x.ms===null?'Available':x.ms<500?'Healthy':x.ms<1500?'Slow':'Needs attention';c.append(b);td(tr,x.ms===null?'—':x.ms+' ms');td(tr,x.detail);rows.append(tr);}
+ $('healthCheckedAt').textContent='Last checked: '+new Date().toLocaleString()+' · Read-only status queries.';
 }
 $('supportRequestForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('supportSubmit'),msg=$('supportMessage');if(!window.trustStaff){msg.textContent='Please sign in again.';return;}
@@ -790,9 +866,9 @@ $('supportRequestForm')?.addEventListener('submit',async e=>{
  const payload={requested_by:window.trustStaff.id,subject:$('supportSubject').value.trim(),description:$('supportDescription').value.trim(),priority:$('supportPriority').value};
  const {error}=await db.from('technical_support_requests').insert(payload);
  if(error)msg.textContent='Could not submit request: '+error.message;
- else{msg.textContent='Support request submitted.';e.target.reset();await loadSupportRequests();}
+ else{msg.textContent='Support request submitted. You can track its status below.';e.target.reset();await loadSupportRequests();}
  btn.disabled=false;btn.textContent='Submit support request';
 });
-$('refreshSupport')?.addEventListener('click',loadSupportRequests);
-$('runHealthCheck')?.addEventListener('click',runSystemHealthCheck);
+$('refreshSupport')?.addEventListener('click',loadSupportRequests);$('refreshSupportForm')?.addEventListener('click',loadSupportRequests);
+$('runHealthCheck')?.addEventListener('click',runSystemHealthCheck);\nlet supportRealtimeChannel=null;function startSupportRealtime(){if(supportRealtimeChannel||!window.trustStaff)return;supportRealtimeChannel=db.channel('pam-support-updates-'+window.trustStaff.id).on('postgres_changes',{event:'*',schema:'public',table:'technical_support_requests'},()=>loadSupportRequests()).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'recipient_id=eq.'+window.trustStaff.id},()=>loadNotifications()).subscribe();}\ndocument.addEventListener('trust:ready',()=>{const healthTab=$('technicalSupport')?.querySelector('[data-console-tab="health"]');if(healthTab)healthTab.hidden=!['owner','system_admin','developer'].includes(window.trustStaff?.role);startSupportRealtime();loadSupportRequests();loadNotifications();});\nsetInterval(()=>{if(window.trustStaff){loadSupportRequests();loadNotifications();}},30000);
 </script></body></html>
